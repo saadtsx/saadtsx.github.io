@@ -10,17 +10,28 @@
 <meta property="og:description" content="Replay a worker crash, inspect failed evaluations and test a classifier in your browser.">
 <meta property="og:image" content="https://saadtsx.github.io/preview.png">
 <link rel="icon" href="mark.svg">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="cinema.css">
 <script type="module" src="site.mjs"></script>
 </head>
 <body id="top">
 <header><a class="brand" href="#top"><img src="mark.svg" width="33" height="34" alt="">saadtsx</a>
-<nav><a href="#work">Work</a><a href="#about">About</a><a class="out" href="https://github.com/saadtsx">GitHub</a></nav></header>
+<nav><a href="#work">Work</a><a href="#experience">Experience</a><a href="#about">About</a><a class="out" href="https://github.com/saadtsx">GitHub</a></nav></header>
 <main>
+<section id="cinema" aria-label="City time-lapses">
+<div class="scene" data-city="sf">
+<video muted playsinline loop preload="none" poster="film/sf.jpg" src="film/sf.mp4" aria-hidden="true"></video>
+<video muted playsinline loop preload="none" poster="film/ny.jpg" src="film/ny.mp4" aria-hidden="true"></video>
+</div>
+<div class="word" aria-hidden="true">Saad</div>
+<canvas aria-hidden="true"></canvas>
+<div class="frame"><span>City studies &nbsp; / &nbsp; <span id="number">01</span></span><span id="localtime"></span></div>
+<div class="controls"><div role="group" aria-label="Select film"><button aria-pressed="true" data-place="sf">San Francisco</button><button aria-pressed="false" data-place="ny">New York</button></div>
+<button id="motion" aria-label="Pause films and rotation">Ⅱ</button></div>
+</section>
 <section class="hero">
 <div><div class="label"><i></i>IIT Roorkee &nbsp; / &nbsp; India</div>
 <h1>Abusaad Khan<span>.</span></h1>
-<p>I’m Saad. I build backend systems and tools for evaluating AI. I like finding the moment a system gets something wrong, then writing a test that catches it.</p>
+<p>I’m Saad. I build backend systems and test AI applications. I’m currently an apprentice at Handshake AI. Below, you can replay a worker crash or inspect the 27 answers that blocked a release.</p>
 <div class="actions"><a class="solid" href="#work">Explore work <b>↓</b></a><a class="out" href="https://www.linkedin.com/in/abusaadkhan7/">LinkedIn</a></div></div>
 <figure>
 <div id="machine" role="img" aria-label="An orange parcel on a conveyor passing through a scanner"></div>
@@ -70,9 +81,15 @@
 <form><label for="ask">Ask about this product</label><input id="ask" required maxlength="240" value="When will it arrive?"><button class="solid">Run model →</button></form>
 <output id="answer"></output><small>Your question stays in this browser.</small></div></article></details>
 </section>
+<section id="experience">
+<div class="sectiontop"><h2>Experience</h2><span class="label">Now &amp; before</span></div>
+<div class="job"><div><h3>Handshake AI</h3><span>AI Apprentice</span></div><p>My current focus is AI evaluation. One question I explore in my own code is how to catch a response that cites a real source but answers a different question. <a href="#checklane">Explore Checklane ↗</a></p><span class="type"><i></i>Current</span></div>
+<div class="job"><div><h3>Ajeeb</h3><span>SDE I Intern</span></div><p>I worked on a quick-commerce application for a Riyadh-based startup. One bug I can show in the public project is a late refresh that made a delivered order appear to be on its way again. <a href="#ajeeb">Reproduce the race ↗</a></p><span class="type">Riyadh, SA</span></div>
+<div class="job"><div><h3>HeyBobo.ai</h3><span>FDE Intern</span></div><p>I spent six months at HeyBobo.ai in Bengaluru. For an example of how I approach user-facing AI, try my own support tool with a question about delivery dates. <a href="#tracedesk">Try TraceDesk ↗</a></p><span class="type">Bengaluru, IN</span></div>
+</section>
 <section id="about"><h2>About me</h2><div><p>I’m Abusaad Khan, better known as Saad. I’m at IIT Roorkee, and I work mostly in Python, PostgreSQL and TypeScript.</p>
 <p>My favorite part of building TraceDesk was the bug that survived all 30 tests. A customer could ask about exclusions and get the length of a warranty. That’s the kind of problem I want to work on with a small engineering team.</p>
 <p>Have a case I missed? Mention <a href="https://github.com/saadtsx">@saadtsx</a> in a GitHub issue.</p></div></section>
 </main>
-<footer><span>Abusaad Khan</span><a href="https://github.com/saadtsx/saadtsx.github.io">Site source ↗</a><a href="#top">Back to top ↑</a></footer>
-</body></html>
+<footer><a href="film/credits.html">Film credits</a><a href="https://github.com/saadtsx/saadtsx.github.io">Site source ↗</a><a href="#top">Back to top ↑</a></footer>
+<script type="module" src="cinema.mjs"></script></body></html>
