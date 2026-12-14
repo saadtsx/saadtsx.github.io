@@ -1,0 +1,429 @@
+{
+  "workload": "61 synthetic shipment dates in one benchmark run",
+  "start": "2026-12-13T17:23:08.059581+00:00",
+  "end": "2026-12-13T17:23:45.991527+00:00",
+  "postgres": "17.12",
+  "events": 10000,
+  "duplicates": 100,
+  "receipts": 10000,
+  "attempts": [
+    {
+      "outcome": "200",
+      "n": 10000
+    },
+    {
+      "outcome": "422",
+      "n": 19
+    },
+    {
+      "outcome": "429",
+      "n": 200
+    },
+    {
+      "outcome": "503",
+      "n": 180
+    },
+    {
+      "outcome": "expired",
+      "n": 1
+    }
+  ],
+  "hits": {
+    "200": 10001,
+    "422": 19,
+    "429": 200,
+    "503": 180
+  },
+  "replays": 19,
+  "recovery_seconds": 3.078,
+  "trace": {
+    "id": "5bf46100-de26-490b-a128-67fb2bd9cfcf",
+    "state": "delivered",
+    "tries": 2,
+    "replays": 0,
+    "created": "2026-12-13T22:53:09.682343+05:30",
+    "attempts": [
+      {
+        "started": "2026-12-13T22:53:10.753009+05:30",
+        "finished": "2026-12-13T22:53:13.829324+05:30",
+        "outcome": "expired",
+        "cycle": 0
+      },
+      {
+        "started": "2026-12-13T22:53:13.829324+05:30",
+        "finished": "2026-12-13T22:53:13.876776+05:30",
+        "outcome": "200",
+        "cycle": 0
+      }
+    ]
+  },
+  "days": [
+    {
+      "day": 1,
+      "synthetic_date": "2026-11-01",
+      "events": 164,
+      "p95_ms": 49.77
+    },
+    {
+      "day": 2,
+      "synthetic_date": "2026-11-02",
+      "events": 164,
+      "p95_ms": 46.87
+    },
+    {
+      "day": 3,
+      "synthetic_date": "2026-11-03",
+      "events": 164,
+      "p95_ms": 43.89
+    },
+    {
+      "day": 4,
+      "synthetic_date": "2026-11-04",
+      "events": 164,
+      "p95_ms": 45.1
+    },
+    {
+      "day": 5,
+      "synthetic_date": "2026-11-05",
+      "events": 164,
+      "p95_ms": 46.66
+    },
+    {
+      "day": 6,
+      "synthetic_date": "2026-11-06",
+      "events": 164,
+      "p95_ms": 43.92
+    },
+    {
+      "day": 7,
+      "synthetic_date": "2026-11-07",
+      "events": 164,
+      "p95_ms": 49.97
+    },
+    {
+      "day": 8,
+      "synthetic_date": "2026-11-08",
+      "events": 164,
+      "p95_ms": 46.4
+    },
+    {
+      "day": 9,
+      "synthetic_date": "2026-11-09",
+      "events": 164,
+      "p95_ms": 48.95
+    },
+    {
+      "day": 10,
+      "synthetic_date": "2026-11-10",
+      "events": 164,
+      "p95_ms": 47.58
+    },
+    {
+      "day": 11,
+      "synthetic_date": "2026-11-11",
+      "events": 164,
+      "p95_ms": 49.18
+    },
+    {
+      "day": 12,
+      "synthetic_date": "2026-11-12",
+      "events": 164,
+      "p95_ms": 49.44
+    },
+    {
+      "day": 13,
+      "synthetic_date": "2026-11-13",
+      "events": 164,
+      "p95_ms": 47.84
+    },
+    {
+      "day": 14,
+      "synthetic_date": "2026-11-14",
+      "events": 164,
+      "p95_ms": 48.87
+    },
+    {
+      "day": 15,
+      "synthetic_date": "2026-11-15",
+      "events": 164,
+      "p95_ms": 46.04
+    },
+    {
+      "day": 16,
+      "synthetic_date": "2026-11-16",
+      "events": 164,
+      "p95_ms": 48.19
+    },
+    {
+      "day": 17,
+      "synthetic_date": "2026-11-17",
+      "events": 164,
+      "p95_ms": 45.44
+    },
+    {
+      "day": 18,
+      "synthetic_date": "2026-11-18",
+      "events": 164,
+      "p95_ms": 46.71
+    },
+    {
+      "day": 19,
+      "synthetic_date": "2026-11-19",
+      "events": 164,
+      "p95_ms": 46.75
+    },
+    {
+      "day": 20,
+      "synthetic_date": "2026-11-20",
+      "events": 164,
+      "p95_ms": 46.75
+    },
+    {
+      "day": 21,
+      "synthetic_date": "2026-11-21",
+      "events": 164,
+      "p95_ms": 46.25
+    },
+    {
+      "day": 22,
+      "synthetic_date": "2026-11-22",
+      "events": 164,
+      "p95_ms": 46.74
+    },
+    {
+      "day": 23,
+      "synthetic_date": "2026-11-23",
+      "events": 164,
+      "p95_ms": 47.56
+    },
+    {
+      "day": 24,
+      "synthetic_date": "2026-11-24",
+      "events": 164,
+      "p95_ms": 47.67
+    },
+    {
+      "day": 25,
+      "synthetic_date": "2026-11-25",
+      "events": 164,
+      "p95_ms": 48.17
+    },
+    {
+      "day": 26,
+      "synthetic_date": "2026-11-26",
+      "events": 164,
+      "p95_ms": 49.41
+    },
+    {
+      "day": 27,
+      "synthetic_date": "2026-11-27",
+      "events": 164,
+      "p95_ms": 48.83
+    },
+    {
+      "day": 28,
+      "synthetic_date": "2026-11-28",
+      "events": 164,
+      "p95_ms": 46.15
+    },
+    {
+      "day": 29,
+      "synthetic_date": "2026-11-29",
+      "events": 164,
+      "p95_ms": 47.65
+    },
+    {
+      "day": 30,
+      "synthetic_date": "2026-11-30",
+      "events": 164,
+      "p95_ms": 45.37
+    },
+    {
+      "day": 31,
+      "synthetic_date": "2026-12-01",
+      "events": 164,
+      "p95_ms": 46.28
+    },
+    {
+      "day": 32,
+      "synthetic_date": "2026-12-02",
+      "events": 164,
+      "p95_ms": 46.7
+    },
+    {
+      "day": 33,
+      "synthetic_date": "2026-12-03",
+      "events": 164,
+      "p95_ms": 45.3
+    },
+    {
+      "day": 34,
+      "synthetic_date": "2026-12-04",
+      "events": 164,
+      "p95_ms": 47.84
+    },
+    {
+      "day": 35,
+      "synthetic_date": "2026-12-05",
+      "events": 164,
+      "p95_ms": 47.39
+    },
+    {
+      "day": 36,
+      "synthetic_date": "2026-12-06",
+      "events": 164,
+      "p95_ms": 46.91
+    },
+    {
+      "day": 37,
+      "synthetic_date": "2026-12-07",
+      "events": 164,
+      "p95_ms": 48.89
+    },
+    {
+      "day": 38,
+      "synthetic_date": "2026-12-08",
+      "events": 164,
+      "p95_ms": 47.35
+    },
+    {
+      "day": 39,
+      "synthetic_date": "2026-12-09",
+      "events": 164,
+      "p95_ms": 46.72
+    },
+    {
+      "day": 40,
+      "synthetic_date": "2026-12-10",
+      "events": 164,
+      "p95_ms": 46.36
+    },
+    {
+      "day": 41,
+      "synthetic_date": "2026-12-11",
+      "events": 164,
+      "p95_ms": 46.89
+    },
+    {
+      "day": 42,
+      "synthetic_date": "2026-12-12",
+      "events": 164,
+      "p95_ms": 45.58
+    },
+    {
+      "day": 43,
+      "synthetic_date": "2026-12-13",
+      "events": 164,
+      "p95_ms": 46.01
+    },
+    {
+      "day": 44,
+      "synthetic_date": "2026-12-14",
+      "events": 164,
+      "p95_ms": 44.96
+    },
+    {
+      "day": 45,
+      "synthetic_date": "2026-12-15",
+      "events": 164,
+      "p95_ms": 47.27
+    },
+    {
+      "day": 46,
+      "synthetic_date": "2026-12-16",
+      "events": 164,
+      "p95_ms": 46.42
+    },
+    {
+      "day": 47,
+      "synthetic_date": "2026-12-17",
+      "events": 164,
+      "p95_ms": 49.14
+    },
+    {
+      "day": 48,
+      "synthetic_date": "2026-12-18",
+      "events": 164,
+      "p95_ms": 49.94
+    },
+    {
+      "day": 49,
+      "synthetic_date": "2026-12-19",
+      "events": 164,
+      "p95_ms": 48.96
+    },
+    {
+      "day": 50,
+      "synthetic_date": "2026-12-20",
+      "events": 164,
+      "p95_ms": 48.49
+    },
+    {
+      "day": 51,
+      "synthetic_date": "2026-12-21",
+      "events": 164,
+      "p95_ms": 46.3
+    },
+    {
+      "day": 52,
+      "synthetic_date": "2026-12-22",
+      "events": 164,
+      "p95_ms": 43.9
+    },
+    {
+      "day": 53,
+      "synthetic_date": "2026-12-23",
+      "events": 164,
+      "p95_ms": 46.8
+    },
+    {
+      "day": 54,
+      "synthetic_date": "2026-12-24",
+      "events": 164,
+      "p95_ms": 49.54
+    },
+    {
+      "day": 55,
+      "synthetic_date": "2026-12-25",
+      "events": 164,
+      "p95_ms": 46.57
+    },
+    {
+      "day": 56,
+      "synthetic_date": "2026-12-26",
+      "events": 164,
+      "p95_ms": 46.2
+    },
+    {
+      "day": 57,
+      "synthetic_date": "2026-12-27",
+      "events": 164,
+      "p95_ms": 44.02
+    },
+    {
+      "day": 58,
+      "synthetic_date": "2026-12-28",
+      "events": 163,
+      "p95_ms": 47.57
+    },
+    {
+      "day": 59,
+      "synthetic_date": "2026-12-29",
+      "events": 163,
+      "p95_ms": 46.25
+    },
+    {
+      "day": 60,
+      "synthetic_date": "2026-12-30",
+      "events": 163,
+      "p95_ms": 45.33
+    },
+    {
+      "day": 61,
+      "synthetic_date": "2026-12-31",
+      "events": 163,
+      "p95_ms": 44.6
+    }
+  ],
+  "p95_ms": 47.29
+}

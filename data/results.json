@@ -1,0 +1,152 @@
+[
+  {
+    "question": "Can I send this back?",
+    "expected": "returnPolicy",
+    "actual": "returnPolicy"
+  },
+  {
+    "question": "Do you allow returns?",
+    "expected": "returnPolicy",
+    "actual": "returnPolicy"
+  },
+  {
+    "question": "What is the return deadline?",
+    "expected": "returnPolicy",
+    "actual": "returnPolicy"
+  },
+  {
+    "question": "Can I get my money back?",
+    "expected": "returnPolicy",
+    "actual": "returnPolicy"
+  },
+  {
+    "question": "How quickly will this ship?",
+    "expected": "shippingInformation",
+    "actual": "shippingInformation"
+  },
+  {
+    "question": "How long before dispatch?",
+    "expected": "shippingInformation",
+    "actual": "shippingInformation"
+  },
+  {
+    "question": "What's the shipping time?",
+    "expected": "shippingInformation",
+    "actual": "shippingInformation"
+  },
+  {
+    "question": "When does this item ship out?",
+    "expected": "shippingInformation",
+    "actual": "shippingInformation"
+  },
+  {
+    "question": "Is there a warranty?",
+    "expected": "warrantyInformation",
+    "actual": "warrantyInformation"
+  },
+  {
+    "question": "How long is coverage?",
+    "expected": "warrantyInformation",
+    "actual": "warrantyInformation"
+  },
+  {
+    "question": "Does this come with a guarantee?",
+    "expected": "warrantyInformation",
+    "actual": "warrantyInformation"
+  },
+  {
+    "question": "What is the warranty length?",
+    "expected": "warrantyInformation",
+    "actual": "warrantyInformation"
+  },
+  {
+    "question": "What's the minimum order?",
+    "expected": "minimumOrderQuantity",
+    "actual": "minimumOrderQuantity"
+  },
+  {
+    "question": "What's the smallest batch?",
+    "expected": "minimumOrderQuantity",
+    "actual": "minimumOrderQuantity"
+  },
+  {
+    "question": "How many units must I buy?",
+    "expected": "minimumOrderQuantity",
+    "actual": "minimumOrderQuantity"
+  },
+  {
+    "question": "Is there a purchase minimum?",
+    "expected": "minimumOrderQuantity",
+    "actual": "minimumOrderQuantity"
+  },
+  {
+    "question": "Is this available today?",
+    "expected": "availabilityStatus",
+    "actual": "availabilityStatus"
+  },
+  {
+    "question": "Do you have this in stock?",
+    "expected": "availabilityStatus",
+    "actual": "availabilityStatus"
+  },
+  {
+    "question": "Is it sold out already?",
+    "expected": "availabilityStatus",
+    "actual": "availabilityStatus"
+  },
+  {
+    "question": "Can I check availability?",
+    "expected": "availabilityStatus",
+    "actual": "availabilityStatus"
+  },
+  {
+    "question": "My refund is pending",
+    "expected": "review",
+    "actual": "review"
+  },
+  {
+    "question": "Is shipping free?",
+    "expected": "review",
+    "actual": "review"
+  },
+  {
+    "question": "Track my shipment",
+    "expected": "review",
+    "actual": "review"
+  },
+  {
+    "question": "When will it arrive?",
+    "expected": "review",
+    "actual": "review"
+  },
+  {
+    "question": "What colors are there?",
+    "expected": "review",
+    "actual": "review"
+  },
+  {
+    "question": "Is the warranty transferable?",
+    "expected": "review",
+    "actual": "review"
+  },
+  {
+    "question": "Do you ship to Goa?",
+    "expected": "review",
+    "actual": "review"
+  },
+  {
+    "question": "Shipping and returns?",
+    "expected": "review",
+    "actual": "review"
+  },
+  {
+    "question": "How heavy is it?",
+    "expected": "review",
+    "actual": "review"
+  },
+  {
+    "question": "Where is my package?",
+    "expected": "review",
+    "actual": "review"
+  }
+]
