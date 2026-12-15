@@ -11,3 +11,13 @@ jobs:
         with:
           node-version: 22
       - run: node --test test.mjs
+      - name: Test résumé downloads and the Taskdesk demo in Chrome
+        env:
+          CHROME: '1'
+        run: |
+          npm install --prefix "$RUNNER_TEMP/browser" --ignore-scripts playwright@1.66.0
+          export NODE_PATH="$RUNNER_TEMP/browser/node_modules"
+          python3 -m http.server 8184 --bind 127.0.0.1 &
+          trap 'kill $!' EXIT
+          curl --retry 5 --retry-connrefused -fsS http://127.0.0.1:8184/ -o /dev/null
+          node checks/studio.cjs

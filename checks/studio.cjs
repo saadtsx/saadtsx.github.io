@@ -1,0 +1,40 @@
+// NODE_PATH points to the local Playwright installation.
+const {chromium}=require('playwright')
+const assert=require('node:assert/strict')
+;(async()=>{
+ const browser=await chromium.launch(process.env.CHROME ? {channel:'chrome'} : {})
+ try {
+  const errors=[]
+  const p=await browser.newPage()
+  p.on('pageerror',e=>errors.push(e.message))
+  p.setDefaultTimeout(5000)
+  await p.goto(process.argv[2]||'http://127.0.0.1:8184/',{waitUntil:'domcontentloaded'})
+  for(const width of [1280,860,390,320]){
+   await p.setViewportSize({width,height:840})
+   await p.emulateMedia({reducedMotion:width===320?'reduce':'no-preference'})
+   await p.click('nav [data-resume]')
+   await p.waitForFunction(()=>document.querySelector('#sheet[open] img')?.naturalWidth>0)
+   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+   const [file]=await Promise.all([p.waitForEvent('download'),p.click('#sheet [download]')])
+   assert.equal(file.suggestedFilename(),'Abusaad-Khan.pdf')
+   assert.equal(await file.failure(),null)
+   await p.keyboard.press('Escape')
+   assert.equal(await p.locator('#sheet').isVisible(),false)
+   const clock=()=>p.textContent('#duration')
+   assert.equal(await clock(),'13:40:00.000')
+   await p.click('#patch')
+   assert.equal(await clock(),'00:00:00.820')
+   await p.click('#units')
+   await p.click('#patch')
+   assert.equal(await clock(),'00:00:00.820')
+   await p.click('#units')
+   assert.equal(await clock(),'13:40:00.000')
+   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+   if(process.env.SHOTS)await p.locator('#retry').screenshot({path:process.env.SHOTS+'/retry'+width+'.png',animations:'disabled'})
+   console.log(width,'passed')
+  }
+  await p.click('#retry a[href="#checklane"]')
+  await p.waitForSelector('#checklane[open]')
+  assert.deepEqual(errors,[])
+ } finally {await browser.close()}
+})()

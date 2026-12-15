@@ -3,19 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Abusaad Khan — Backend engineering &amp; AI evaluation</title>
+<title>Abusaad Khan — AI infrastructure &amp; agent reliability</title>
 <meta name="description" content="Saad at IIT Roorkee. Replay a webhook crash, inspect 120 holdout cases and try a support classifier in your browser.">
 <link rel="canonical" href="https://saadtsx.github.io/">
-<meta property="og:title" content="Abusaad Khan — Backend engineering &amp; AI evaluation">
+<meta property="og:title" content="Abusaad Khan — AI infrastructure &amp; agent reliability">
 <meta property="og:description" content="Replay a worker crash, inspect failed evaluations and test a classifier in your browser.">
 <meta property="og:image" content="https://saadtsx.github.io/preview.png">
 <link rel="icon" href="mark.svg">
 <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="cinema.css">
 <script type="module" src="site.mjs"></script>
+<link rel="stylesheet" href="studio.css">
+<script type="module" src="studio.mjs"></script>
 </head>
 <body id="top">
 <header><a class="brand" href="#top"><img src="mark.svg" width="33" height="34" alt="">saadtsx</a>
-<nav><a href="#work">Work</a><a href="#experience">Experience</a><a href="#about">About</a><a class="out" href="https://github.com/saadtsx">GitHub</a></nav></header>
+<nav><a href="#work">Work</a><a href="#experience">Experience</a><a href="#about">About</a><a class="out" href="https://github.com/saadtsx">GitHub</a>
+<a class="resume" href="Abusaad-Khan.pdf" data-resume>Résumé <span aria-hidden="true">↗</span></a></nav></header>
 <main>
 <section id="cinema" aria-label="City time-lapses">
 <div class="scene" data-city="sf">
@@ -31,14 +34,29 @@
 <section class="hero">
 <div><div class="label"><i></i>IIT Roorkee &nbsp; / &nbsp; India</div>
 <h1>Abusaad Khan<span>.</span></h1>
-<p>I’m Saad. I build backend systems and test AI applications. I’m currently an apprentice at Handshake AI. Below, you can replay a worker crash or inspect the 27 answers that blocked a release.</p>
-<div class="actions"><a class="solid" href="#work">Explore work <b>↓</b></a><a class="out" href="https://www.linkedin.com/in/abusaadkhan7/">LinkedIn</a></div></div>
+<p>I’m Saad, an AI apprentice at Handshake AI. I build infrastructure for AI agents and test how they recover when something breaks. My last fix started with a provider asking for 820 milliseconds and getting nearly 14 hours.</p>
+<div class="actions"><a class="solid" href="#retry">Try the bug <b>↓</b></a><a data-resume href="Abusaad-Khan.pdf">Résumé ↗</a><a class="out" href="https://www.linkedin.com/in/abusaadkhan7/">LinkedIn</a></div></div>
 <figure>
 <div id="machine" role="img" aria-label="An orange parcel on a conveyor passing through a scanner"></div>
 <figcaption><button id="replay"><span aria-hidden="true">▶</span> Replay crash</button><output id="status">ParcelQueue / saved trace</output></figcaption>
 </figure>
 </section>
 
+<section id="retry" aria-labelledby="retry-title">
+<div class="story">
+<div class="label">Open source &nbsp; / &nbsp; Taskdesk</div>
+<h2 id="retry-title">How long is<br>820 milliseconds?</h2>
+<p>The old parser saw the first <em>m</em> in “milliseconds” and read it as minutes. I changed how it matches units. Try the same delay two ways.</p>
+<a class="out" href="https://github.com/taskdeskdev/taskdesk/pull/3131">Read my merged PR #3131</a>
+</div>
+<div class="console" data-fixed="false">
+<div class="ticks" aria-hidden="true"></div>
+<div class="readout"><span>Provider cooldown</span><span id="revision">Before fix</span></div>
+<output id="duration" aria-live="polite" aria-label="Simulated delay">13:40:00.000</output>
+<div class="message">Retry in <button id="units" title="Switch between short and long units">820 milliseconds</button></div>
+<div class="switches"><button id="patch" aria-pressed="false">Apply fix ↗</button><a href="#checklane">Next · test a release ↓</a></div>
+</div>
+</section>
 <section id="work"><div class="sectiontop"><h2>Selected work</h2><span class="label">01 — 04</span></div>
 <details id="parcelqueue">
 <summary><div class="stamp"></div><div><h3>ParcelQueue</h3><p>Two requests. One receipt.</p></div><span class="type">Backend</span></summary>
@@ -85,11 +103,15 @@
 <div class="sectiontop"><h2>Experience</h2><span class="label">Now &amp; before</span></div>
 <div class="job"><div><h3>Handshake AI</h3><span>AI Apprentice</span></div><p>My current focus is AI evaluation. One question I explore in my own code is how to catch a response that cites a real source but answers a different question. <a href="#checklane">Explore Checklane ↗</a></p><span class="type"><i></i>Current</span></div>
 <div class="job"><div><h3>Ajeeb</h3><span>SDE I Intern</span></div><p>I worked on a quick-commerce application for a Riyadh-based startup. One bug I can show in the public project is a late refresh that made a delivered order appear to be on its way again. <a href="#ajeeb">Reproduce the race ↗</a></p><span class="type">Riyadh, SA</span></div>
-<div class="job"><div><h3>HeyBobo.ai</h3><span>FDE Intern</span></div><p>I spent six months at HeyBobo.ai in Bengaluru. For an example of how I approach user-facing AI, try my own support tool with a question about delivery dates. <a href="#tracedesk">Try TraceDesk ↗</a></p><span class="type">Bengaluru, IN</span></div>
+<div class="job"><div><h3>HeyBobo.ai</h3><span>AI &amp; FDE Intern</span></div><p>I designed user flows and built reusable React components for an AI wellness companion. I worked with the founder’s office from April to September 2025.</p><span class="type">Bengaluru · Hybrid</span></div>
 </section>
 <section id="about"><h2>About me</h2><div><p>I’m Abusaad Khan, better known as Saad. I’m at IIT Roorkee, and I work mostly in Python, PostgreSQL and TypeScript.</p>
 <p>My favorite part of building TraceDesk was the bug that survived all 30 tests. A customer could ask about exclusions and get the length of a warranty. That’s the kind of problem I want to work on with a small engineering team.</p>
-<p>Have a case I missed? Mention <a href="https://github.com/saadtsx">@saadtsx</a> in a GitHub issue.</p></div></section>
+<p><a data-resume href="Abusaad-Khan.pdf">View my résumé ↗</a> &nbsp; · &nbsp; <a href="mailto:kabusaad49@gmail.com">Email me ↗</a></p></div></section>
 </main>
+<dialog id="sheet" aria-labelledby="sheet-title">
+<div class="tools"><strong id="sheet-title">Saad / Résumé</strong><a href="Abusaad-Khan.pdf" target="_blank" rel="noopener">PDF ↗</a><a href="Abusaad-Khan.pdf" download>Download ↓</a><button autofocus aria-label="Close résumé">×</button></div>
+<div class="paper"><img loading="lazy" width="1530" height="1980" alt="Abusaad Khan’s one-page résumé. Open the PDF above for selectable text and links." src="resume.webp"></div>
+</dialog>
 <footer><a href="film/credits.html">Film credits</a><a href="https://github.com/saadtsx/saadtsx.github.io">Site source ↗</a><a href="#top">Back to top ↑</a></footer>
 <script type="module" src="cinema.mjs"></script></body></html>
