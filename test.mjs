@@ -2,6 +2,18 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {classify} from './data/desk.mjs'
+import {renderBeat} from './beat.mjs'
+test('Touchline renders four bars and four audible pads within full scale',()=>{
+ for(const rate of [44100,48000]){
+  const sounds=renderBeat(rate)
+  assert.equal(sounds.length,5)
+  assert.equal(sounds[0].length,Math.round(16*60*rate/124))
+  for(const sound of sounds){
+   assert(sound.every(x=>Math.abs(x)<=1))
+   assert(sound.some(x=>Math.abs(x)>.02))
+  }
+ }
+})
 const read = name => JSON.parse(readFileSync('data/'+name+'.json'))
 test('ParcelQueue trace and daily aggregates',()=>{
  const run=read('run')
