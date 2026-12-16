@@ -23,6 +23,7 @@
 .job p{max-width:530px}
 .job a{text-decoration:underline;text-underline-offset:4px;display:inline-block;color:var(--ink);font-weight:550;font-size:14px}
 .job .type{margin:0}
+.job small{display:block;margin-top:7px;font-variant-numeric:tabular-nums}
 .hero{padding:36px 0 48px;grid-template-columns:58% 42%}
 .hero p{max-width:530px}
 h1{font-size:clamp(52px,5.4vw,68px);margin-top:16px}
