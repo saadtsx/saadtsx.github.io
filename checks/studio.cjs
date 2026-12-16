@@ -19,6 +19,11 @@ const assert=require('node:assert/strict')
    assert.equal(file.suggestedFilename(),'Abusaad-Khan.pdf')
    assert.equal(await file.failure(),null)
    await p.keyboard.press('Escape')
+   if(width===320) assert(await p.isDisabled('.retrace'))
+   else {
+    await p.click('.retrace')
+    assert(await p.locator('.ball').evaluate(el=>el.getAnimations().length>0))
+   }
    await p.click('#spin')
    await p.waitForSelector('.deck.playing')
    for(const pad of await p.locator('.pads button').all()) await pad.click()

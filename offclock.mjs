@@ -65,6 +65,8 @@ const ball = section.querySelector('.ball')
 const lap = section.querySelector('#lap')
 function transition() {
   if (reduced.matches || !ball.animate) return
+  ball.getAnimations().forEach(animation=>animation.cancel())
+  disc.getAnimations().filter(animation=>animation.id==='landing').forEach(animation=>animation.cancel())
   const box = section.getBoundingClientRect()
   const center = disc.getBoundingClientRect()
   const matrix = lap.getScreenCTM()
@@ -89,8 +91,12 @@ function transition() {
   }
   ball.animate(frames,{duration:2050})
   disc.animate([{scale:'1'},{scale:'.91',offset:.24},{scale:'1.06',offset:.55},{scale:'1'}],
-    {delay:2010,duration:460,easing:'ease-out'})
+    {id:'landing',delay:2010,duration:460,easing:'ease-out'})
 }
+const replay = section.querySelector('.retrace')
+replay.onclick = transition
+replay.disabled = reduced.matches
+reduced.addEventListener('change',()=>{ replay.disabled = reduced.matches })
 if ('IntersectionObserver' in window) {
   const entry = new IntersectionObserver(([event])=>{
     if (!event.isIntersecting) return
