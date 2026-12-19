@@ -17,3 +17,11 @@ Newsreader and Public Sans are served locally. Both font licenses are in fonts/.
 The glass wordmark samples the active clip in a canvas. The two city clocks use the viewer's device time. Playback pauses when the banner leaves the viewport and defaults to stills for reduced motion. See [credits and reuse terms](film/credits.html).
 
 With Playwright and Chromium installed, run `node checks/cities.cjs http://127.0.0.1:8073/` against the running server. Set CHROME=1 to use installed Chrome.
+
+## Reproduce the HELM replay
+
+Anuja Khatri reported missed boxed answers in [Stanford HELM #4398](https://github.com/stanford-crfm/helm/issues/4398). This independent replay covers one archived MMLU-Pro run. It measures answer extraction, not a change in model capability or an official leaderboard update.
+
+Install [the patched HELM checkout](https://github.com/saadtsx/helm/tree/8afb830384d2938752c317ee44e287bf0275ce37) in a Python 3.11 environment and run `python replay_helm.py`. It checks the hashes of both public files, joins by instance ID and writes a compact sequence of original matches (1), additional matches (+) and remaining misses (0). No API key or model inference is required. The interactive plot follows prediction order.
+
+The GitHub section fetches the latest three public pull requests by saadtsx outside their account on load and every five minutes while visible. If GitHub cannot respond, the experiment remains available.

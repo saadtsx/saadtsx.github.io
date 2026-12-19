@@ -44,3 +44,10 @@ test('TraceDesk development questions',()=>{
 test('TraceDesk limitation shown in the article',()=>{
  assert.equal(classify(read('model'),'What does the warranty exclude?'),'warrantyInformation')
 })
+
+test('HELM replay retains 537 published matches and recovers 237 more',()=>{
+ const marks=JSON.parse(readFileSync(new URL('./data/helm.json',import.meta.url),'utf8'))
+ assert.match(marks,/^[01+]{1000}$/)
+ assert.equal([...marks].filter(m=>m==='1').length,537)
+ assert.equal([...marks].filter(m=>m==='+').length,237)
+})

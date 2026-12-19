@@ -16,6 +16,8 @@
 <script type="module" src="studio.mjs"></script>
 <link rel="stylesheet" href="offclock.css">
 <script type="module" src="offclock.mjs"></script>
+<link rel="stylesheet" href="lab.css">
+<script type="module" src="lab.mjs"></script>
 </head>
 <body id="top">
 <header><a class="brand" href="#top"><img src="mark.svg" width="33" height="34" alt="">saadtsx</a>
@@ -36,12 +38,32 @@
 <section class="hero">
 <div><div class="label"><i></i>IIT Roorkee &nbsp; / &nbsp; India</div>
 <h1>Abusaad Khan<span>.</span></h1>
-<p>I’m Saad, an AI apprentice at Handshake AI. I build infrastructure for AI agents and test how they recover when something breaks. My last fix started with a provider asking for 820 milliseconds and getting nearly 14 hours.</p>
+<p>I’m Saad, an AI apprentice at Handshake AI. I test how agents recover when things break. Recently I replayed 1,000 answers to see what happens when a benchmark misses the final answer.</p>
+<a class="lab-jump" href="#lab">Read the experiment ↓</a>
 <div class="actions"><a class="solid" href="#retry">Try the bug <b>↓</b></a><a data-resume href="Abusaad-Khan.pdf?v=20261216">Résumé ↗</a><a class="out" href="https://www.linkedin.com/in/abusaadkhan7/">LinkedIn</a></div></div>
 <figure>
 <div id="machine" role="img" aria-label="An orange parcel on a conveyor passing through a scanner"></div>
 <figcaption><button id="replay"><span aria-hidden="true">▶</span> Replay crash</button><output id="status">ParcelQueue / saved trace</output></figcaption>
 </figure>
+</section>
+
+<section id="lab" aria-labelledby="lab-title">
+<div class="lab-line"><span>Field notes &nbsp; / &nbsp; 01</span><span>Stanford HELM · MMLU-Pro</span></div>
+<div class="lab-grid">
+<div><h2 id="lab-title">Same answers.<br>237 more correct.</h2>
+<p>HELM missed answers like <code>The final answer is $\boxed{H}$.</code> I added a fallback for one boxed letter at the end, then rescored the same 1,000 Gemini 2.5 Flash-Lite responses.</p>
+<p>All 537 original matches held. Another 237 matched the answer key. I used the saved outputs throughout.</p>
+<div class="lab-links"><a href="https://github.com/stanford-crfm/helm/issues/4398">Report #4398 ↗</a>
+<a href="https://github.com/saadtsx/helm/commit/8afb830384d2938752c317ee44e287bf0275ce37">Fork patch ↗</a>
+<a href="https://github.com/saadtsx/saadtsx.github.io/blob/main/replay_helm.py">Reproduce ↗</a></div></div>
+<div class="lab-chart">
+<div class="lab-line"><span>Saved replay / v1.11.0</span><output id="lab-score">53.7 → 77.4%</output></div>
+<svg id="marks" viewBox="0 0 400 160" role="img" aria-label="1,000 answers in prediction order. 537 original matches, 237 added, 226 still incorrect."></svg>
+<div class="lab-line"><span>One square per answer</span><span class="lab-key">+237 matches</span></div>
+<div id="lab-switch" hidden><button aria-pressed="false">Published</button><button aria-pressed="true">My replay</button></div>
+</div></div>
+<div class="lab-line wire"><strong>GitHub / Pull requests</strong><span id="wire-status">Checking GitHub…</span></div>
+<div id="wire-items"><a href="https://github.com/saadtsx?tab=overview">Browse my GitHub activity ↗</a></div>
 </section>
 
 <section id="retry" aria-labelledby="retry-title">
