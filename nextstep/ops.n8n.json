@@ -1,0 +1,70 @@
+{
+  "name": "Nextstep - safe ops replay",
+  "active": false,
+  "nodes": [
+    {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "name": "Manual replay",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        260,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000002",
+      "name": "Approved demo job",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const job = {\n  \"kind\": \"reminder\",\n  \"id\": \"demo-aanya-week03-reminder\",\n  \"stage\": \"queued\",\n  \"title\": \"Session reminder\",\n  \"body\": \"Hi Aanya, your project review is Saturday at 11:00 AM IST. Bring two interview notes and one sketch.\"\n};\nreturn [{json:job},{json:job}];"
+      }
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000003",
+      "name": "Prepare handoff",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        780,
+        0
+      ],
+      "parameters": {
+        "jsCode": "// Dry run. Only accept approved fixture exports. No API requests.\nconst seen = new Set();\nconst rows = [];\nfor (const {json: j} of $input.all()) {\n  if (!['reminder', 'review', 'report'].includes(j.kind) ||\n      j.id !== 'demo-aanya-week03-' + j.kind || typeof j.body !== 'string' ||\n      !['queued','retry','done'].includes(j.stage)) throw Error('Invalid fixture');\n  if (seen.has(j.id) || j.stage === 'done') continue;\n  seen.add(j.id);\n  if (j.stage === 'retry' && !j.taskId) throw Error('Retry requires original task');\n  rows.push({json: {\n    idempotencyKey: j.id,\n    clickUpPreview: j.taskId ? {reuse: j.taskId} : {name: j.title, description: j.body},\n    whatsappPreview: j.kind === 'review' ? null : {recipientRole: j.kind === 'report' ? 'parent' : 'student', body: j.body},\n    humanApprovalRequired: true, delivery: 'preview_only'\n  }});\n}\nreturn rows;"
+      }
+    }
+  ],
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "connections": {
+    "Manual replay": {
+      "main": [
+        [
+          {
+            "node": "Approved demo job",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Approved demo job": {
+      "main": [
+        [
+          {
+            "node": "Prepare handoff",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

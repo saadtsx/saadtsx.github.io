@@ -1,0 +1,58 @@
+const { chromium } = require('playwright')
+const assert = require('node:assert/strict')
+;(async () => {
+  const b = await chromium.launch({ channel: 'chrome' })
+  try {
+    const p = await b.newPage()
+    const errors = []
+    p.on('pageerror', (e) => errors.push(e.message))
+    p.setDefaultTimeout(5000)
+    const url = process.argv[2] || 'http://127.0.0.1:4176/'
+    await p.goto(url, { waitUntil: 'networkidle' })
+    const click = (label) => p.getByRole('button', { name: label, exact: true }).click()
+    const send = async (s) => {
+      await p.fill('#message', s)
+      await p.press('#message', 'Enter')
+    }
+    for (const width of [1280, 390, 320]) {
+      await p.setViewportSize({ width, height: 900 })
+      assert(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+      if (process.env.SHOTS)
+        await p.screenshot({ path: process.env.SHOTS + '/next' + width + '.png' })
+    }
+    await click('Plan my interview →')
+    await click('10 min')
+    assert.match(await p.innerText('#messages'), /10-minute practice round/)
+    await click('Parent')
+    await click('Read her private journal')
+    assert.match(await p.innerText('#messages'), /stay with the student/)
+    await click('Student')
+    await click('When is my session?')
+    await send('What should I bring?')
+    assert.match(await p.innerText('#messages'), /Bring two interview notes/)
+    await click('Remind me on Saturday')
+    await click('Confirm & queue')
+    await click('Remind me on Saturday')
+    await click('Confirm & queue')
+    assert.equal(await p.innerText('#badge'), '1')
+    await p.click('[data-view=ops]')
+    await click('Simulate failure after task creation')
+    assert.match(await p.innerText('#jobs'), /CU-REMINDER-03/)
+    await p.reload({ waitUntil: 'networkidle' })
+    await p.click('[data-view=ops]')
+    await click('Retry draft only')
+    assert.match(await p.innerText('#jobs'), /CU-REMINDER-03.*WA-REMINDER-03/)
+    assert.equal(await p.locator('.job').count(), 1)
+    assert.equal(await p.innerText('#badge'), '0')
+    await p.click('[data-view=eval]')
+    await click('Run checks →')
+    console.log(await p.innerText('#score'))
+    assert.equal(await p.locator('#checks .fail').count(), 0)
+    await p.click('#reset')
+    assert.equal(await p.locator('.draft').count(), 0)
+    assert.deepEqual(errors, [])
+    console.log('Browser flow passed', url)
+  } finally {
+    await b.close()
+  }
+})()
