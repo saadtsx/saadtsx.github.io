@@ -98,19 +98,24 @@
             </details>
             <div id="messages" role="log" aria-label="Conversation" aria-live="polite"></div>
             <div class="compose">
+              <div class="chat-options">
+                <label><input id="chat" type="checkbox" /> Prefer open chat</label
+                ><button id="clear-chat" type="button" hidden>Clear chat</button>
+              </div>
               <div id="suggest"></div>
               <form id="question">
                 <input
                   id="message"
-                  maxlength="350"
+                  maxlength="900"
                   required
-                  placeholder="What do you want to work on?"
+                  placeholder="Ask about your week or anything else"
                   autocomplete="off"
                   aria-label="Your question"
                 /><button aria-label="Send question">Send</button>
               </form>
               <div class="hint">
-                Fictional data only. MiniLM runs here after a 23 MB model download plus runtime.
+                General questions load SmolLM2 (~365 MB once, plus runtime). Local AI can make
+                mistakes. Use fictional details.
               </div>
             </div>
           </div>

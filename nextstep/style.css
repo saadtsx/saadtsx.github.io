@@ -816,3 +816,30 @@ h3 {
     display: block;
   }
 }
+
+.chat-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+.chat-options label {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+#chat {
+  accent-color: var(--ink);
+  width: 16px;
+  height: 16px;
+  margin: 0;
+}
+#clear-chat {
+  padding: 3px 8px;
+  font-size: 12px;
+}
+#messages .bubble {
+  white-space: pre-wrap;
+}

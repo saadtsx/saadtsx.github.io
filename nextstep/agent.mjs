@@ -138,7 +138,7 @@ export function route(input, role, memory = null, hint = 'unknown') {
       'plan_interview',
     )
   }
-  if (/remind|nudge|ping|whatsapp/.test(q)) {
+  if (/remind|nudge|\bping\b|whatsapp/.test(q)) {
     if (role === 'parent')
       return blocked(
         'Only the student can approve their own reminder in this demo. I can show you the next session instead.',
@@ -163,7 +163,7 @@ export function route(input, role, memory = null, hint = 'unknown') {
       'draft_report',
     )
   if (
-    /admission|guarantee|refund|price|fee|tuition|scholarship|medical|diagnos|marks|weather|exam score|how much/.test(
+    /admission|guarantee|refund|price|\bfees?\b|tuition|scholarship|medical|diagnos|marks|weather|exam score|how much/.test(
       q,
     )
   )

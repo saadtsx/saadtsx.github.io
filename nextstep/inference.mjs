@@ -20,6 +20,10 @@ export function runner(path) {
       }
       current = { reject: (err) => settle(reject, err) }
       worker.onmessage = ({ data }) => {
+        if (data.type === 'delta' && data.id === id) {
+          progress(data.value)
+          return
+        }
         if (data.type === 'progress') {
           progress(data.value)
           return
@@ -43,7 +47,7 @@ export function runner(path) {
       }
       return ready
     },
-    ask: (payload) => request(payload, 30000),
+    ask: (payload, stream) => request(payload, payload.chat ? 120000 : 30000, stream),
     stop,
   }
 }
@@ -59,4 +63,35 @@ export function safeQuestion(raw) {
   )
     return null
   return q
+}
+
+// Model context consists only of consecutive general chat exchanges, never source cards.
+export function canChat(q, result, preferChat = false) {
+  if (result.action || result.tool === 'guard' || result.source === 'notes') return false
+  if (
+    /\b(aanya|meera|alcovia|journal|diary|booking|reminders?|mentor|sessions?|calendar|attendance|grades?|records?|my progress|my account|her progress|report card|enrolment|my roadmap|my schedule|my next step|my deadline)\b|@|https?:|\d{7,}|<\|/i.test(
+      q,
+    )
+  )
+    return false
+  if (result.allowLookup) return true
+  if (
+    !['plan', 'support', 'progress', 'session', 'ask_minutes', 'plan_interview'].includes(
+      result.tool,
+    )
+  )
+    return false
+  return (
+    preferChat ||
+    /^(explain|teach me|write|brainstorm|give me ideas|how (do|can|should) i (start|learn|build)|how (is|does) (a |an |the )|what is (a |an |the ))/i.test(
+      q,
+    )
+  )
+}
+export function remember(history, question, answer) {
+  return [
+    ...history,
+    { role: 'user', content: question },
+    { role: 'assistant', content: answer },
+  ].slice(-6)
 }

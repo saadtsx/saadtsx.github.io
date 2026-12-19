@@ -1,6 +1,6 @@
 import { route, records, approve, advance, followup } from './agent.mjs'
 import { retrieve } from './retrieval.mjs'
-import { runner, safeQuestion } from './inference.mjs'
+import { runner, safeQuestion, canChat, remember } from './inference.mjs'
 import { checks } from './checks.mjs'
 
 const $ = (s) => document.querySelector(s)
@@ -53,6 +53,23 @@ function warm() {
 }
 if (!api && !navigator.connection?.saveData)
   $('#message').addEventListener('focus', warm, { once: true })
+let history = [],
+  cancelled = false
+const send = $('#question button')
+function chatBusy(active) {
+  send.textContent = active ? 'Stop' : 'Send'
+  send.type = active ? 'button' : 'submit'
+  $('#write').disabled = active
+  $('#unload').hidden =
+    active || ($('#topic').disabled === false && $('#write').textContent !== 'Generate')
+}
+send.onclick = (e) => {
+  if (send.type !== 'button') return
+  e.preventDefault()
+  cancelled = true
+  writer.stop()
+}
+$('#clear-chat').onclick = () => setRole(role)
 let writerId = 0
 function stopWriter() {
   writerId++
@@ -146,6 +163,7 @@ const presets = {
     'When is my session?',
     'Remind me on Saturday',
     'Draft a weekly report',
+    'Explain gravity in simple words',
   ],
   parent: [
     'How is Aanya doing?',
@@ -156,6 +174,10 @@ const presets = {
 }
 function setRole(next) {
   generation++
+  history = []
+  $('#chat').checked = false
+  $('#clear-chat').hidden = true
+  chatBusy(false)
   role = next
   stopWriter()
   $('#studio').open = false
@@ -234,7 +256,14 @@ async function ask(q) {
   let via = 'local',
     tokens = 0,
     cost = 0
-  if (result.allowLookup) {
+  const prefer = $('#chat').checked
+  const direct =
+    canChat(q, result, prefer) &&
+    (prefer ||
+      history.length ||
+      !result.allowLookup ||
+      /^(hi|hello|hey|explain|write|teach|what is|who is|why|how do|tell me|can you)\b/i.test(q))
+  if (result.allowLookup && !direct) {
     let hint = retrieve(q)
     via = 'retrieval'
     if (!api && hint === 'unknown' && !navigator.connection?.saveData) {
@@ -278,11 +307,67 @@ async function ask(q) {
     result = route(q, role, memory, hint)
   }
   if (id !== generation) return
+  if (direct || (result.allowLookup && canChat(q, result))) {
+    if (navigator.connection?.saveData && $('#write').textContent !== 'Generate' && !prefer) {
+      busy = false
+      turn.replaceChildren(
+        el(
+          'div',
+          'Data saver is on. Enable Prefer open chat and resend to download the 365 MB model.',
+          'bubble',
+        ),
+      )
+      return
+    }
+    via = 'SmolLM2'
+    tokens = null
+    $('#clear-chat').hidden = false
+    if ($('#topic').disabled) stopWriter()
+    cancelled = false
+    chatBusy(true)
+    const status = turn.firstChild
+    status.textContent = 'Preparing local chat · first download ~365 MB. Press Stop to cancel.'
+    const bubble = el('div', '', 'bubble')
+    turn.append(bubble)
+    try {
+      await writer.start((p) => {
+        status.textContent = 'Loading SmolLM2 · ' + p + '%'
+      })
+      if (id !== generation) return
+      status.textContent = 'SmolLM2 · writing on this device…'
+      const answer = await writer.ask({ chat: true, q, history }, (text) => {
+        const follow = messages.scrollHeight - messages.scrollTop - messages.clientHeight < 65
+        bubble.textContent += text
+        if (follow) messages.scrollTop = messages.scrollHeight
+      })
+      if (id !== generation) return
+      const text = answer.value.trim()
+      if (!text) throw Error()
+      history = remember(history, q, text)
+      result = { text, tool: 'open_chat' }
+      $('#write').textContent = 'Generate'
+      $('#unload').textContent = 'Unload'
+    } catch {
+      if (id !== generation) return
+      stopWriter()
+      result = {
+        text: cancelled
+          ? 'Stopped.'
+          : 'Chat could not load. Check your connection and retry on a recent browser with enough memory.',
+        tool: 'chat_unavailable',
+      }
+    } finally {
+      if (id === generation) chatBusy(false)
+    }
+  } else history = []
   busy = false
   memory = result.source
   const event = { via, role, tool: result.tool, ms: performance.now() - start, tokens, cost }
   record(event)
   turn.replaceChildren(el('div', result.text, 'bubble'))
+  if (result.tool === 'open_chat')
+    turn.append(el('small', 'SmolLM2 · on device · general answer, not a student record'))
+  if (result.tool === 'chat_unavailable') turn.append(button('Retry', () => ask(q)))
   if (result.source) addSource(turn, result.source)
   if (via === 'MiniLM')
     turn.append(el('small', 'MiniLM · on device · ' + Math.round(event.ms) + ' ms'))

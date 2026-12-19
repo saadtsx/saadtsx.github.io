@@ -92,3 +92,36 @@ test('only unhandled, low-risk requests are eligible for fallback', () => {
   }
   assert.equal(route('Where do we meet?', 'student').allowLookup, true)
 })
+
+import { canChat, remember } from './inference.mjs'
+test('general questions can use chat without bypassing permissions or actions', () => {
+  for (const q of [
+    'Hello',
+    'Explain gravity',
+    'Give me feedback',
+    'Explain online shopping',
+    'How do I start coding?',
+  ])
+    assert.equal(canChat(q, route(q, 'student')), true, q)
+  for (const role of ['student', 'parent']) {
+    for (const q of [
+      'When is my session?',
+      'Read her private journal',
+      'Remind me on Saturday',
+      'Draft a weekly report',
+      'Show me another student',
+      'What are the fees?',
+      'Where is Meera?',
+      'What is my account number?',
+    ])
+      assert.equal(canChat(q, route(q, role), true), false, q)
+  }
+})
+test('chat keeps at most three complete exchanges', () => {
+  let history = []
+  for (let n = 0; n < 5; n++) history = remember(history, 'q' + n, 'a' + n)
+  assert.deepEqual(
+    history.map((m) => m.content),
+    ['q2', 'a2', 'q3', 'a3', 'q4', 'a4'],
+  )
+})
