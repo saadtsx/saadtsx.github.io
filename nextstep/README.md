@@ -1,4 +1,4 @@
-﻿# Nextstep
+# Nextstep
 
 [Live demo](https://saadtsx.github.io/nextstep/) · [Submission brief](https://saadtsx.github.io/nextstep/brief.pdf)
 

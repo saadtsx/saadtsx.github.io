@@ -79,20 +79,21 @@ function setRole(next) {
   all('[data-role]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.role === role)))
   messages.replaceChildren()
   $('#suggest').replaceChildren(...presets[role].map((s) => button(s, () => ask(s), '')))
-  const hello = el('div', undefined, 'turn')
+  const hello = el('div', undefined, 'turn welcome')
+  hello.append(el('h2', role === 'student' ? 'Hey, Aanya.' : 'Aanya’s week.'))
   hello.append(
     el(
       'div',
       role === 'student'
-        ? 'Hi Aanya. Your survey is done. Before Saturday, try asking two classmates about the last time they left the lunch queue.\n\nWant to plan the interview or set up a reminder?'
-        : 'Aanya has finished two milestones. I can show shared progress and help you prepare for the next review. Personal reflections stay with Aanya.',
+        ? 'Your survey is in. Before Saturday, ask two classmates about the last time they gave up waiting for lunch.\n\nGot ten minutes to practise?'
+        : 'Aanya finished her survey. Her next step is to talk to two classmates about the lunch queue. You can help by being her first practice interview.',
       'bubble',
     ),
   )
   addSource(hello, role === 'student' ? 'plan' : 'progress')
   if (role === 'student')
     hello.append(
-      button('Plan my interview →', () => ask('Help me prepare for an interview'), 'coach'),
+      button('Plan my interview', () => ask('Help me prepare for an interview'), 'coach'),
     )
   messages.append(hello)
 }
@@ -100,14 +101,14 @@ all('[data-role]').forEach((b) => (b.onclick = () => setRole(b.dataset.role)))
 function addSource(turn, key) {
   const [title, subtitle, body] = records[key]
   const d = el('details', undefined, 'source')
-  d.append(el('summary', 'Source · ' + title), el('p', subtitle + ' — ' + body))
+  d.append(el('summary', 'From: ' + title), el('p', subtitle + ' — ' + body))
   turn.append(d)
 }
 function actionBox(kind) {
   const job = followup(kind)
   const box = el('div', undefined, 'draft')
   const controls = el('div', undefined, 'actions')
-  box.append(el('b', job.title + ' → ' + job.to), el('p', job.body), controls)
+  box.append(el('b', job.title + ' for ' + job.to), el('p', job.body), controls)
   controls.append(
     button(
       'Confirm & queue',
@@ -118,7 +119,7 @@ function actionBox(kind) {
         save()
         controls.replaceChildren(
           el('b', duplicate ? 'Already queued.' : 'Queued once.'),
-          button('Open team queue ↗', () => go('ops')),
+          button('Open team queue', () => go('ops')),
         )
         messages.scrollTop = messages.scrollHeight
       },
@@ -192,9 +193,9 @@ async function ask(q) {
     )
   }
   votes.append(
-    el('span', via + ' · ' + result.tool + ' · ' + event.ms.toFixed(2) + ' ms'),
-    button('Helpful', () => vote(true), ''),
-    button('Missed it', () => vote(false), ''),
+    el('span', 'Was this useful?'),
+    button('Yes', () => vote(true), ''),
+    button('Not quite', () => vote(false), ''),
   )
   turn.append(votes)
   messages.scrollTop = messages.scrollHeight
@@ -224,7 +225,7 @@ function renderOps() {
     item.append(
       el('h3', 'No approved work yet.'),
       el('p', 'Draft a reminder for Saturday and confirm it in the chat.'),
-      button('Try the student flow', () => go('ask'), 'primary'),
+      button('Try the student view', () => go('ask'), 'primary'),
     )
     jobs.append(item)
   }
@@ -243,7 +244,7 @@ function renderOps() {
     }[job.stage]
     item.append(
       el('div', stage + ' / ' + job.id, 'eyebrow'),
-      el('h3', job.title + ' → ' + job.to),
+      el('h3', job.title + ' for ' + job.to),
       el('p', job.body),
       el(
         'small',
@@ -340,3 +341,30 @@ $('#run').onclick = () => {
 save()
 setRole('student')
 go('ask')
+
+const plan = $('.plan')
+const fold = plan.querySelector('.between')
+const smallScreen = matchMedia('(max-width:760px)')
+function updateFold() {
+  if (smallScreen.matches) {
+    fold.setAttribute('role', 'button')
+    fold.tabIndex = 0
+    fold.setAttribute('aria-expanded', String(plan.classList.contains('open')))
+  } else {
+    for (const attr of ['role', 'tabindex', 'aria-expanded']) fold.removeAttribute(attr)
+  }
+}
+fold.onclick = () => {
+  if (smallScreen.matches) {
+    plan.classList.toggle('open')
+    updateFold()
+  }
+}
+fold.onkeydown = (e) => {
+  if (['Enter', ' '].includes(e.key)) {
+    e.preventDefault()
+    fold.click()
+  }
+}
+smallScreen.addEventListener('change', updateFold)
+updateFold()

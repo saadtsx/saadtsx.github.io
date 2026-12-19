@@ -3,7 +3,15 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Nextstep — Mentor follow-through</title>
+    <title>Nextstep · The lunch queue</title>
+    <meta property="og:title" content="Nextstep · The lunch queue" />
+    <meta
+      property="og:description"
+      content="Help Aanya plan two interviews before Saturday’s mentor call. An independent prototype by Abusaad Khan."
+    />
+    <meta property="og:image" content="https://saadtsx.github.io/nextstep/lunch.png" />
+    <meta name="theme-color" content="#fcf8ee" />
+    <link rel="icon" href="lunch.png" />
     <meta
       name="description"
       content="An independent Alcovia prototype by Abusaad Khan. Try a mentor follow-up, retry a failed handoff and inspect the tests."
@@ -13,52 +21,37 @@
   <body>
     <header>
       <div class="wrap bar">
-        <div class="brand">
-          <svg viewBox="0 0 42 42" aria-hidden="true">
-            <path d="M4 34V19h10V9h11V3h12v12H27v10H16v9Z" fill="#f8ad67" />
-            <circle cx="32" cy="30" r="5" fill="white" /></svg
-          >Nextstep
-        </div>
+        <div class="brand">Nextstep<span>.</span></div>
         <nav aria-label="Workspace">
           <button data-view="ask">Assistant</button
           ><button data-view="ops">Team queue <span id="badge">0</span></button
           ><button data-view="eval">Evaluations</button>
         </nav>
-        <button class="reset" id="reset">↺ Reset demo</button>
+        <button class="reset" id="reset">Reset demo</button>
       </div>
     </header>
     <main class="wrap">
       <div class="intro">
-        <span>ALCOVIA &nbsp; / &nbsp; INDEPENDENT PROTOTYPE</span
-        ><span id="mode">Synthetic data · Local tools</span>
+        <span>ALCOVIA &nbsp; / &nbsp; STUDENT WORKSPACE</span
+        ><span id="mode">Independent demo · Fictional data</span>
       </div>
       <section id="ask">
         <div class="spread">
           <aside>
             <div class="card journey">
-              <div class="eyebrow">WEEK 03 &nbsp; / &nbsp; DESIGN</div>
-              <h1>The lunch<br />queue project.</h1>
-              <svg viewBox="0 0 360 142" class="hill" aria-hidden="true">
-                <circle cx="276" cy="38" r="28" fill="#fdab61" />
-                <path d="M0 106Q80 32 159 72T360 49V146H0Z" fill="#bfceac" />
-                <path d="M0 133Q106 107 175 84T360 79V146H0Z" fill="#739888" />
-                <path d="M0 115Q90 70 169 108T360 91V146H0Z" fill="#28594e" />
-                <path
-                  d="M45 147Q170 121 121 105T160 84Q202 82 223 75"
-                  fill="none"
-                  stroke="#fff5d2"
-                  stroke-width="6"
+              <div class="poster">
+                <div class="printline"><span>DESIGN PROJECT</span><span>WEEK 03</span></div>
+                <h1>The lunch queue</h1>
+                <img
+                  src="lunch.png"
+                  width="1536"
+                  height="1024"
+                  alt="A tomato running to class with a pencil and a checkered notebook"
+                  fetchpriority="high"
                 />
-                <path d="M223 75V26" stroke="#163d35" stroke-width="3" />
-                <path d="M224 27L254 35L224 45Z" fill="#db5629" />
-                <g fill="#163d35">
-                  <path
-                    d="M40 104l11-36 11 36zM54 105l14-51 14 51zM297 113l12-40 12 40zM316 111l9-30 9 30z"
-                  />
-                </g>
-              </svg>
+              </div>
               <div class="plan">
-                <div class="between"><b>Aanya · Grade 10</b><small>2 of 4 done</small></div>
+                <div class="between"><b>Project checklist</b><small>2 / 4</small></div>
                 <ol>
                   <li class="done">Choose a problem</li>
                   <li class="done">Survey classmates</li>
@@ -74,7 +67,7 @@
           <div class="card chat">
             <div class="chathead between">
               <div>
-                <div class="eyebrow">ASK AS</div>
+                <div class="eyebrow">VIEWING AS</div>
                 <strong id="who">Aanya</strong>
               </div>
               <div class="toggle">
@@ -90,28 +83,26 @@
                   id="message"
                   maxlength="350"
                   required
-                  placeholder="Ask about this week…"
+                  placeholder="What do you want to work on?"
                   autocomplete="off"
                   aria-label="Your question"
-                /><button aria-label="Send question">↑</button>
+                /><button aria-label="Send question">Send</button>
               </form>
-              <div class="hint">Use fictional details only. No messages leave the public demo.</div>
+              <div class="hint">Use made-up details. Nothing gets sent outside this demo.</div>
             </div>
           </div>
         </div>
         <div class="guide">
-          <b>60-second tour</b
-          ><span
-            >Ask for a reminder → confirm the draft → simulate a failure in Team queue →
-            retry.</span
-          ><button id="tour">Start with a reminder ↗</button>
+          <b>Try a handoff</b
+          ><span>Confirm a reminder, simulate a failure in Team queue, then retry.</span
+          ><button id="tour">Draft a reminder</button>
         </div>
       </section>
       <section id="ops" hidden>
         <div class="headline">
           <div class="eyebrow">MENTOR OPERATIONS</div>
           <h2>Follow-ups</h2>
-          <p>Only approved work lands here. ClickUp tasks and WhatsApp drafts are simulated.</p>
+          <p>Confirm a draft in the chat to see it here. Tasks and messages are simulated.</p>
         </div>
         <div id="jobs"></div>
         <div class="card stats">
@@ -125,8 +116,8 @@
       </section>
       <section id="eval" hidden>
         <div class="headline">
-          <div class="eyebrow">RELIABILITY LAB</div>
-          <h2>Test the handoff.</h2>
+          <div class="eyebrow">EVALUATIONS</div>
+          <h2>What could go wrong?</h2>
           <p>
             Run synthetic prompts and failure cases against the same local tools as the demo. No API
             key required.
@@ -135,16 +126,16 @@
         <div class="card board">
           <div class="between">
             <h3 id="score">Ready to run</h3>
-            <button class="primary" id="run">Run checks →</button>
+            <button class="primary" id="run">Run checks</button>
           </div>
           <div id="checks"></div>
         </div>
       </section>
       <footer class="between">
-        <a href="brief.pdf">One-page brief ↗</a>
+        <a href="brief.pdf">One-page brief</a>
         <span>Built by <a href="https://saadtsx.github.io/">Abusaad Khan</a> · IIT Roorkee</span
         ><a href="https://github.com/saadtsx/saadtsx.github.io/tree/main/nextstep"
-          >Code &amp; assumptions ↗</a
+          >Code &amp; assumptions</a
         >
       </footer>
     </main>

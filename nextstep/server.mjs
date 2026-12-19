@@ -55,6 +55,7 @@ export async function classify(q, send = fetch, env = process.env) {
 const assets = [
   'index.html',
   'brief.pdf',
+  'lunch.png',
   'style.css',
   'app.mjs',
   'agent.mjs',
@@ -64,6 +65,7 @@ const assets = [
 const fonts = ['newsreader-latin-wght-normal.woff2', 'public-sans-latin-wght-normal.woff2']
 const types = {
   pdf: 'application/pdf',
+  png: 'image/png',
   html: 'text/html; charset=utf-8',
   mjs: 'text/javascript; charset=utf-8',
   css: 'text/css; charset=utf-8',
