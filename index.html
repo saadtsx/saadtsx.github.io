@@ -10,19 +10,19 @@
 <meta property="og:description" content="Replay a worker crash, inspect failed evaluations and test a classifier in your browser.">
 <meta property="og:image" content="https://saadtsx.github.io/preview.png">
 <link rel="icon" href="mark.svg">
-<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="cinema.css?v=20261216">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="cinema.css?v=20261219">
 <script type="module" src="site.mjs"></script>
 <link rel="stylesheet" href="studio.css">
 <script type="module" src="studio.mjs"></script>
 <link rel="stylesheet" href="offclock.css">
 <script type="module" src="offclock.mjs"></script>
-<link rel="stylesheet" href="lab.css">
-<script type="module" src="lab.mjs"></script>
+<link rel="stylesheet" href="lab.css?v=19">
+<script type="module" src="lab.mjs?v=19"></script>
 </head>
 <body id="top">
 <header><a class="brand" href="#top"><img src="mark.svg" width="33" height="34" alt="">saadtsx</a>
 <nav><a href="#work">Work</a><a href="#experience">Experience</a><a href="#about">About</a><a class="out" href="https://github.com/saadtsx">GitHub</a>
-<a class="resume" href="Abusaad-Khan.pdf?v=20261216" data-resume>Résumé <span aria-hidden="true">↗</span></a></nav></header>
+<a class="resume" href="Abusaad-Khan.pdf?v=20261219" data-resume>Résumé <span aria-hidden="true">↗</span></a></nav></header>
 <main>
 <section id="cinema" aria-label="City time-lapses">
 <div class="scene" data-city="sf">
@@ -38,13 +38,32 @@
 <section class="hero">
 <div><div class="label"><i></i>IIT Roorkee &nbsp; / &nbsp; India</div>
 <h1>Abusaad Khan<span>.</span></h1>
-<p>I’m Saad, an AI apprentice at Handshake AI. I test how agents recover when things break. Recently I replayed 1,000 answers to see what happens when a benchmark misses the final answer.</p>
-<a class="lab-jump" href="#lab">Read the experiment ↓</a>
-<div class="actions"><a class="solid" href="#retry">Try the bug <b>↓</b></a><a data-resume href="Abusaad-Khan.pdf?v=20261216">Résumé ↗</a><a class="out" href="https://www.linkedin.com/in/abusaadkhan7/">LinkedIn</a></div></div>
+<p>I’m Saad, an AI apprentice at Handshake AI. I build Python backends and test what happens when a worker crashes, a reply arrives late or an AI evaluator misses the answer.</p>
+<a class="lab-jump" href="#contributions">See recent contributions ↓</a>
+<div class="actions"><a class="solid" href="#retry">Try the bug <b>↓</b></a><a data-resume href="Abusaad-Khan.pdf?v=20261219">Résumé ↗</a><a class="out" href="https://www.linkedin.com/in/abusaadkhan7/">LinkedIn</a></div></div>
 <figure>
 <div id="machine" role="img" aria-label="An orange parcel on a conveyor passing through a scanner"></div>
 <figcaption><button id="replay"><span aria-hidden="true">▶</span> Replay crash</button><output id="status">ParcelQueue / saved trace</output></figcaption>
 </figure>
+</section>
+
+<section id="contributions" aria-labelledby="log-title">
+<div class="log-head"><h2 id="log-title">Engineering log</h2><a href="https://github.com/saadtsx/saadtsx/actions/workflows/field-notes.yml">Daily brief ↗</a></div>
+<div class="dispatch">
+<div><div class="label">Inngest Python SDK · Fork patch</div>
+<h3>Why send 50 replies twice?</h3>
+<p>The worker received 50 acknowledgements while its first HTTP request was in flight. It still sent all 101 replies and deleted a newer one. I changed when the worker checks and removes each reply.</p>
+<a href="https://github.com/saadtsx/inngest-py/commit/2f892020b66053947807ca9cfc9c041b1a963f89">Read the patch ↗</a> &nbsp; <a href="https://github.com/saadtsx/saadtsx.github.io/blob/main/checks/flush.py">Replay code ↗</a></div>
+<div class="receipt"><div class="label">Local HTTP replay · 101 queued</div>
+<div class="pair">Original <b>101</b></div><div class="track"></div>
+<div class="pair">Patched <b>51</b></div><div class="track short"></div>
+<small>50 simulated acknowledgements · replacement kept</small>
+<a id="replay-run" href="https://github.com/saadtsx/saadtsx.github.io/actions/workflows/replay.yml">Daily test history ↗</a></div>
+</div>
+<div class="lab-line wire"><strong>External PRs · 90 days</strong><span id="wire-status">Checking GitHub…</span></div>
+<div id="pr-counts" hidden></div>
+<div id="wire-items"><a href="https://github.com/saadtsx/saadtsx">Browse my GitHub activity ↗</a></div>
+<button id="more-pr" hidden>Show all</button>
 </section>
 
 <section id="lab" aria-labelledby="lab-title">
@@ -62,16 +81,14 @@
 <div class="lab-line"><span>One square per answer</span><span class="lab-key">+237 matches</span></div>
 <div id="lab-switch" hidden><button aria-pressed="false">Published</button><button aria-pressed="true">My replay</button></div>
 </div></div>
-<div class="lab-line wire"><strong>GitHub / Pull requests</strong><span id="wire-status">Checking GitHub…</span></div>
-<div id="wire-items"><a href="https://github.com/saadtsx?tab=overview">Browse my GitHub activity ↗</a></div>
 </section>
 
 <section id="retry" aria-labelledby="retry-title">
 <div class="story">
-<div class="label">Open source &nbsp; / &nbsp; Taskdesk</div>
+<div class="label">Merged &nbsp; / &nbsp; Dreamshift (Taskdesk)</div>
 <h2 id="retry-title">How long is<br>820 milliseconds?</h2>
 <p>The old parser saw the first <em>m</em> in “milliseconds” and read it as minutes. I changed how it matches units. Try the same delay two ways.</p>
-<a class="out" href="https://github.com/taskdeskdev/taskdesk/pull/3131">Read my merged PR #3131</a>
+<a class="out" href="https://github.com/dreamshiftdev/dreamshift/pull/3131">Read my merged PR #3131</a>
 </div>
 <div class="console" data-fixed="false">
 <div class="ticks" aria-hidden="true"></div>
@@ -159,11 +176,11 @@
 </section>
 <section id="about"><h2>About me</h2><div><p>I’m Abusaad Khan, better known as Saad. I’m at IIT Roorkee, and I work mostly in Python, PostgreSQL and TypeScript.</p>
 <p>My favorite part of building TraceDesk was the bug that survived all 30 tests. A customer could ask about exclusions and get the length of a warranty. That’s the kind of problem I want to work on with a small engineering team.</p>
-<p><a data-resume href="Abusaad-Khan.pdf?v=20261216">View my résumé ↗</a> &nbsp; · &nbsp; <a href="mailto:kabusaad49@gmail.com">Email me ↗</a></p></div></section>
+<p><a data-resume href="Abusaad-Khan.pdf?v=20261219">View my résumé ↗</a> &nbsp; · &nbsp; <a href="mailto:kabusaad49@gmail.com">Email me ↗</a></p></div></section>
 </main>
 <dialog id="sheet" aria-labelledby="sheet-title">
-<div class="tools"><strong id="sheet-title">Résumé &middot; Dec 2026</strong><a href="Abusaad-Khan.pdf?v=20261216" target="_blank" rel="noopener">PDF ↗</a><a href="Abusaad-Khan.pdf?v=20261216" download>Download ↓</a><button autofocus aria-label="Close résumé">×</button></div>
-<div class="paper"><img loading="lazy" width="1530" height="1980" alt="Abusaad Khan’s one-page résumé. Open the PDF above for selectable text and links." src="resume.webp?v=20261216"></div>
+<div class="tools"><strong id="sheet-title">Résumé &middot; Dec 2026</strong><a href="Abusaad-Khan.pdf?v=20261219" target="_blank" rel="noopener">PDF ↗</a><a href="Abusaad-Khan.pdf?v=20261219" download>Download ↓</a><button autofocus aria-label="Close résumé">×</button></div>
+<div class="paper"><img loading="lazy" width="1530" height="1980" alt="Abusaad Khan’s one-page résumé. Open the PDF above for selectable text and links." src="resume.webp?v=20261219"></div>
 </dialog>
 <footer><a href="film/credits.html">Film credits</a><a href="https://github.com/saadtsx/saadtsx.github.io">Site source ↗</a><a href="#top">Back to top ↑</a></footer>
 <script type="module" src="cinema.mjs"></script></body></html>

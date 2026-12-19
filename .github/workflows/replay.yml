@@ -1,0 +1,36 @@
+name: Daily delivery replay
+on:
+  schedule:
+    - cron: '41 1 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: saadtsx/inngest-py
+          ref: 2f892020b66053947807ca9cfc9c041b1a963f89
+          fetch-depth: 2
+          persist-credentials: false
+          path: sdk
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Replay the same acknowledgements against both versions
+        run: |
+          git -C sdk worktree add --detach ../before 98f1f198d92adb50a6bfb08d0cf4546c71c4e94f
+          python -m pip install uv
+          seed=$(date -u +%F)
+          cd sdk/pkg/inngest
+          for mode in before after; do
+            dir=.
+            if [ "$mode" = before ]; then dir=../../../before/pkg/inngest; fi
+            uv run --python 3.11 --frozen --extra connect python ../../../checks/flush.py "$dir" "$mode" "$seed" | tee -a "$GITHUB_STEP_SUMMARY"
+          done

@@ -24,4 +24,9 @@ Anuja Khatri reported missed boxed answers in [Stanford HELM #4398](https://gith
 
 Install [the patched HELM checkout](https://github.com/saadtsx/helm/tree/8afb830384d2938752c317ee44e287bf0275ce37) in a Python 3.11 environment and run `python replay_helm.py`. It checks the hashes of both public files, joins by instance ID and writes a compact sequence of original matches (1), additional matches (+) and remaining misses (0). No API key or model inference is required. The interactive plot follows prediction order.
 
-The GitHub section fetches the latest three public pull requests by saadtsx outside their account on load and every five minutes while visible. If GitHub cannot respond, the experiment remains available.
+The GitHub section fetches the 100 most recently created external non-draft PRs by saadtsx and displays the last 90 UTC days on load and every five minutes while visible. If GitHub cannot respond, the experiment remains available.
+
+
+## Engineering log
+
+The live view falls back to the public activity.json snapshot in the profile repository. The daily delivery replay checks out two pinned SDK versions with read-only permissions. Both see the same 101 replies and 50 simulated protobuf acknowledgements against a loopback HTTP server. A UTC date seed varies which replies are acknowledged. The first request gates the acknowledgements and the last marks completion. This exercises the fallback branch without contacting Inngest. Run the Daily delivery replay workflow manually to reproduce the current day.
