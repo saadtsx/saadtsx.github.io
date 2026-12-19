@@ -843,3 +843,25 @@ h3 {
 #messages .bubble {
   white-space: pre-wrap;
 }
+
+#fast {
+  background: #fff1ba;
+  scroll-margin-top: 16px;
+}
+#fast label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 15px;
+}
+#fast input {
+  accent-color: var(--ink);
+  width: 17px;
+  height: 17px;
+}
+#fast p {
+  font-size: 13px;
+  line-height: 1.4;
+  margin: 4px 0;
+}

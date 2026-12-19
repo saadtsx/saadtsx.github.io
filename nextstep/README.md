@@ -20,13 +20,19 @@ Use Node.js 22+ from this folder. The base app and its original unit suite use b
 
 Open http://127.0.0.1:4176/ . The static version also works on GitHub Pages. The ZIP includes the sibling fonts directory and licenses. For a browser smoke test install Playwright in your own checkout and run **node browser.cjs** with Google Chrome installed and the server running. A deployed URL may be passed as the first argument.
 
+## Hosted demo
+
+[Try live chat](https://saadtsx.github.io/nextstep/#try). Check the consent box, then send the example. Open chat runs Qwen2.5 0.5B Instruct on a Vercel Hobby function without AI Gateway. Cold starts include a server-side model download. The optional interview writer still runs locally. Run node hosted.cjs with Chrome and Playwright to verify the public flow.
+
+Only submitted general chat text and up to three earlier hosted exchanges go to the endpoint. Switching modes clears conversational context. Do not enter personal information. This is a fictional prototype. The endpoint validates payloads, checks origin, limits requests per warm instance and checks the model digest. These limits are not distributed protection. Serverless instances can be busy or unavailable. No auth or production student data. Deploy the hosted directory separately with Vercel. Update the allowed origin and client URL for forks.
+
 ## Live, free inference
 
 Try **When can I speak with Meera?**. After rules and lexical matching abstain, the browser uses [MiniLM](https://huggingface.co/Xenova/all-MiniLM-L6-v2) to match the question to a shared source. The answer comes from that source. MiniLM never selects a write. Ambiguous scores abstain. The worker starts on input focus or a novel question. Data-saver mode, a slow connection or blocked downloads can leave only the rules and lexical fallback.
 
 Ask **Explain gravity in simple words**, then **Give me an example of that**. General chat streams SmolLM2 output. Select **Prefer open chat** for ambiguous requests. Up to three consecutive general exchanges stay in memory. Switching profiles, clearing chat or asking for a record clears this context. The model receives no retrieved records or action permissions. Its answers can be wrong. Use fictional details only. The first general question downloads about 365 MB plus runtime. Press Stop to cancel. Run node chat.cjs with Playwright and Chrome to test real downloads, follow-ups and role boundaries.
 
-Open **Interview writer** to generate a new question with [SmolLM2](https://huggingface.co/HuggingFaceTB/SmolLM2-360M-Instruct). It shares the chat model and may exceed mobile memory. In writer mode the worker receives only the selected topic. Suggested questions are checked for format and contact requests. They cannot enqueue messages. Model files come from Hugging Face and the Transformers.js runtime from jsDelivr. The public version does not send questions to a model API and contains no access token. CPU time, network use and caching depend on the device.
+Open **Interview writer** to generate a new question with [SmolLM2](https://huggingface.co/HuggingFaceTB/SmolLM2-360M-Instruct). It shares the chat model and may exceed mobile memory. In writer mode the worker receives only the selected topic. Suggested questions are checked for format and contact requests. They cannot enqueue messages. Model files come from Hugging Face and the Transformers.js runtime from jsDelivr. On-device mode sends no questions to a model API. No access token is embedded. CPU time, network use and caching depend on the device.
 
 ## Express integration sandbox
 

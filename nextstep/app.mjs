@@ -31,6 +31,22 @@ if (local) {
     }
   } catch {}
 }
+const cloud = $('#cloud')
+const fast = $('#fast')
+fast.hidden = location.hostname !== 'saadtsx.github.io'
+const oldHint = $('.hint').textContent
+let pending
+cloud.onchange = () => {
+  history = []
+  $('#chat').checked = cloud.checked
+  mode.textContent = cloud.checked
+    ? 'Fictional data · Hosted chat'
+    : 'Fictional data · Local answers'
+  $('.hint').textContent = cloud.checked
+    ? 'Qwen · hosted on Vercel. First reply may take a minute. Check AI answers.'
+    : oldHint
+  if (cloud.checked) $('#message').focus()
+}
 const semantic = runner('./semantic.worker.mjs')
 const writer = runner('./writer.worker.mjs')
 let loading = null
@@ -52,11 +68,14 @@ function warm() {
   return loading
 }
 if (!api && !navigator.connection?.saveData)
-  $('#message').addEventListener('focus', warm, { once: true })
+  $('#message').addEventListener('focus', () => {
+    if (!cloud.checked) warm()
+  })
 let history = [],
   cancelled = false
 const send = $('#question button')
 function chatBusy(active) {
+  cloud.disabled = active
   send.textContent = active ? 'Stop' : 'Send'
   send.type = active ? 'button' : 'submit'
   $('#write').disabled = active
@@ -66,6 +85,7 @@ function chatBusy(active) {
 send.onclick = (e) => {
   if (send.type !== 'button') return
   e.preventDefault()
+  pending?.abort()
   cancelled = true
   writer.stop()
 }
@@ -174,6 +194,10 @@ const presets = {
 }
 function setRole(next) {
   generation++
+  pending?.abort()
+  if (cloud.checked) mode.textContent = 'Fictional data · Local answers'
+  cloud.checked = false
+  $('.hint').textContent = oldHint
   history = []
   $('#chat').checked = false
   $('#clear-chat').hidden = true
@@ -245,6 +269,7 @@ async function ask(q) {
   if (!q || busy) return
   const id = generation
   busy = true
+  cloud.disabled = true
   $('#message').value = ''
   const start = performance.now()
   messages.append(el('div', q, 'turn mine'))
@@ -266,7 +291,7 @@ async function ask(q) {
   if (result.allowLookup && !direct) {
     let hint = retrieve(q)
     via = 'retrieval'
-    if (!api && hint === 'unknown' && !navigator.connection?.saveData) {
+    if (!cloud.checked && !api && hint === 'unknown' && !navigator.connection?.saveData) {
       try {
         turn.firstChild.textContent = 'Looking up shared sources…'
         const ready = await Promise.race([
@@ -308,8 +333,14 @@ async function ask(q) {
   }
   if (id !== generation) return
   if (direct || (result.allowLookup && canChat(q, result))) {
-    if (navigator.connection?.saveData && $('#write').textContent !== 'Generate' && !prefer) {
+    if (
+      !cloud.checked &&
+      navigator.connection?.saveData &&
+      $('#write').textContent !== 'Generate' &&
+      !prefer
+    ) {
       busy = false
+      cloud.disabled = false
       turn.replaceChildren(
         el(
           'div',
@@ -319,7 +350,9 @@ async function ask(q) {
       )
       return
     }
-    via = 'SmolLM2'
+    const remote = cloud.checked
+    via = remote ? 'Qwen' : 'SmolLM2'
+    if (remote) cost = null
     tokens = null
     $('#clear-chat').hidden = false
     if ($('#topic').disabled) stopWriter()
@@ -330,30 +363,50 @@ async function ask(q) {
     const bubble = el('div', '', 'bubble')
     turn.append(bubble)
     try {
-      await writer.start((p) => {
-        status.textContent = 'Loading SmolLM2 · ' + p + '%'
-      })
-      if (id !== generation) return
-      status.textContent = 'SmolLM2 · writing on this device…'
-      const answer = await writer.ask({ chat: true, q, history }, (text) => {
-        const follow = messages.scrollHeight - messages.scrollTop - messages.clientHeight < 65
-        bubble.textContent += text
-        if (follow) messages.scrollTop = messages.scrollHeight
-      })
+      let answer
+      if (remote) {
+        status.textContent = 'Qwen · thinking on the server. The first reply can take a minute…'
+        pending = new AbortController()
+        const response = await fetch('https://nextstep-saadtsx-chat.vercel.app/api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ q, history: history.map((m) => m.content), consent: true }),
+          signal: AbortSignal.any([pending.signal, AbortSignal.timeout(105000)]),
+        })
+        if (!response.ok) throw Error(String(response.status))
+        answer = { value: (await response.json()).text }
+      } else {
+        await writer.start((p) => {
+          status.textContent = 'Loading SmolLM2 · ' + p + '%'
+        })
+        if (id !== generation) return
+        status.textContent = 'SmolLM2 · writing on this device…'
+        answer = await writer.ask({ chat: true, q, history }, (text) => {
+          const follow = messages.scrollHeight - messages.scrollTop - messages.clientHeight < 65
+          bubble.textContent += text
+          if (follow) messages.scrollTop = messages.scrollHeight
+        })
+      }
       if (id !== generation) return
       const text = answer.value.trim()
       if (!text) throw Error()
       history = remember(history, q, text)
       result = { text, tool: 'open_chat' }
-      $('#write').textContent = 'Generate'
-      $('#unload').textContent = 'Unload'
-    } catch {
+      if (!remote) {
+        $('#write').textContent = 'Generate'
+        $('#unload').textContent = 'Unload'
+      }
+    } catch (err) {
       if (id !== generation) return
       stopWriter()
       result = {
         text: cancelled
           ? 'Stopped.'
-          : 'Chat could not load. Check your connection and retry on a recent browser with enough memory.',
+          : remote
+            ? err.message === '400'
+              ? 'Use a fictional study question without names or contact details.'
+              : 'Hosted chat is busy. Retry in a moment or uncheck live chat to use the local model.'
+            : 'Chat could not load. Check your connection and retry on a recent browser with enough memory.',
         tool: 'chat_unavailable',
       }
     } finally {
@@ -361,12 +414,20 @@ async function ask(q) {
     }
   } else history = []
   busy = false
+  cloud.disabled = false
   memory = result.source
   const event = { via, role, tool: result.tool, ms: performance.now() - start, tokens, cost }
   record(event)
   turn.replaceChildren(el('div', result.text, 'bubble'))
   if (result.tool === 'open_chat')
-    turn.append(el('small', 'SmolLM2 · on device · general answer, not a student record'))
+    turn.append(
+      el(
+        'small',
+        via === 'Qwen'
+          ? 'Qwen2.5 · Vercel · general answer'
+          : 'SmolLM2 · on device · general answer, not a student record',
+      ),
+    )
   if (result.tool === 'chat_unavailable') turn.append(button('Retry', () => ask(q)))
   if (result.source) addSource(turn, result.source)
   if (via === 'MiniLM')
@@ -588,3 +649,8 @@ fold.onkeydown = (e) => {
 }
 smallScreen.addEventListener('change', updateFold)
 updateFold()
+
+if (location.hash === '#try' && !fast.hidden) {
+  $('#message').value = 'How can I find out why students leave the lunch queue?'
+  fast.scrollIntoView({ block: 'start' })
+}

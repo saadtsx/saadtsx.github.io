@@ -1,0 +1,1 @@
+{"installCommand":"npm install --ignore-scripts --omit=optional","functions":{"api/chat.mjs":{"maxDuration":110,"includeFiles":"node_modules/@node-llama-cpp/linux-x64/**"}}}
