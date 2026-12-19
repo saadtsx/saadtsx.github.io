@@ -17,7 +17,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node --test test.mjs
+      - run: npm ci --ignore-scripts --omit=optional
+      - run: npm test
       - name: Test the student, parent and ops handoff
         run: |
           npm install --prefix "$RUNNER_TEMP/browser" --ignore-scripts playwright@1.66.0

@@ -768,3 +768,51 @@ h3 {
     transition: none;
   }
 }
+.ai-box {
+  margin: 0;
+  padding: 11px 26px;
+  background: #fff6db;
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+}
+.ai-box summary {
+  width: 100%;
+  line-height: 1.6;
+}
+.ai-box summary small {
+  float: right;
+  font-weight: 400;
+}
+.ai-box p {
+  max-width: 62ch;
+  padding-bottom: 0;
+}
+.ai-box select {
+  font: inherit;
+  color: inherit;
+  padding: 9px;
+  border: 1px solid var(--line);
+  background: #fffdf9;
+  border-radius: 8px;
+}
+.ai-box button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+#generated:not(:empty) {
+  display: block;
+  background: white;
+  border-left: 3px solid var(--red);
+  padding: 11px 14px;
+  margin: 12px 0 4px;
+  font-size: 15px;
+}
+@media (max-width: 760px) {
+  .ai-box {
+    padding: 10px 14px;
+  }
+  .ai-box summary small {
+    float: none;
+    display: block;
+  }
+}

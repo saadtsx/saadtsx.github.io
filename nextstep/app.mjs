@@ -1,5 +1,6 @@
 import { route, records, approve, advance, followup } from './agent.mjs'
 import { retrieve } from './retrieval.mjs'
+import { runner, safeQuestion } from './inference.mjs'
 import { checks } from './checks.mjs'
 
 const $ = (s) => document.querySelector(s)
@@ -30,6 +31,89 @@ if (local) {
     }
   } catch {}
 }
+const semantic = runner('./semantic.worker.mjs')
+const writer = runner('./writer.worker.mjs')
+let loading = null
+const mode = $('#mode')
+function warm() {
+  if (api || loading) return loading
+  mode.textContent = 'Fictional data · Loading MiniLM…'
+  loading = semantic
+    .start()
+    .then(() => {
+      mode.textContent = 'Fictional data · MiniLM ready on device'
+      return true
+    })
+    .catch(() => {
+      mode.textContent = 'Fictional data · Local fallback'
+      loading = null
+      return false
+    })
+  return loading
+}
+if (!api && !navigator.connection?.saveData)
+  $('#message').addEventListener('focus', warm, { once: true })
+let writerId = 0
+function stopWriter() {
+  writerId++
+  writer.stop()
+  $('#writer-state').textContent = 'Optional · on device'
+  $('#write').disabled = false
+  $('#unload').textContent = 'Stop'
+  $('#write').textContent = 'Load & generate'
+  $('#unload').hidden = true
+  $('#generated').textContent = ''
+  $('#topic').disabled = false
+}
+$('#unload').onclick = stopWriter
+$('#write').onclick = async () => {
+  const key = ++writerId
+  const out = $('#generated')
+  $('#write').disabled = true
+  $('#topic').disabled = true
+  $('#unload').hidden = false
+  out.textContent = 'Preparing SmolLM2 on this device…'
+  try {
+    await writer.start((p) => {
+      if (key === writerId) out.textContent = 'Loading model · ' + p + '%'
+    })
+    if (key !== writerId) return
+    out.textContent = 'Writing a practice question…'
+    const started = performance.now()
+    const result = await writer.ask({ topic: $('#topic').value })
+    if (key !== writerId) return
+    const ms = performance.now() - started
+    const question = safeQuestion(result.value)
+    out.textContent =
+      question || 'I skipped that suggestion. Try another topic, or use the practice plan below.'
+    $('#writer-state').textContent = 'SmolLM2 · ' + (ms / 1000).toFixed(1) + 's'
+    $('#write').textContent = 'Generate'
+    $('#unload').textContent = 'Unload'
+    record({
+      via: 'SmolLM2',
+      role,
+      tool: question ? 'practice_draft' : 'withheld',
+      ms,
+      tokens: null,
+      cost: 0,
+    })
+  } catch {
+    if (key === writerId) {
+      stopWriter()
+      out.textContent = 'Model unavailable. You can still use Plan my interview.'
+    }
+  } finally {
+    if (key === writerId) {
+      $('#write').disabled = false
+      $('#topic').disabled = false
+    }
+  }
+}
+function record(event) {
+  data.events.push(event)
+  data.events = data.events.slice(-100)
+  save()
+}
 const empty = () => ({ queue: [], events: [] })
 let data = empty()
 try {
@@ -52,12 +136,13 @@ function go(view) {
     b.setAttribute('aria-current', b.dataset.view === view ? 'page' : 'false'),
   )
   if (view === 'ops') renderOps()
+  if (view === 'eval') loadReplay()
   window.scrollTo({ top: 0 })
 }
 all('[data-view]').forEach((b) => (b.onclick = () => go(b.dataset.view)))
 const presets = {
   student: [
-    'What’s my next step?',
+    'When can I speak with Meera?',
     'When is my session?',
     'Remind me on Saturday',
     'Draft a weekly report',
@@ -72,6 +157,10 @@ const presets = {
 function setRole(next) {
   generation++
   role = next
+  stopWriter()
+  $('#studio').open = false
+  $('#studio').hidden = role !== 'student'
+  $('#unload').textContent = 'Stop'
   memory = null
   busy = false
   $('#message').value = ''
@@ -148,6 +237,25 @@ async function ask(q) {
   if (result.allowLookup) {
     let hint = retrieve(q)
     via = 'retrieval'
+    if (!api && hint === 'unknown' && !navigator.connection?.saveData) {
+      try {
+        turn.firstChild.textContent = 'Looking up shared sources…'
+        const ready = await Promise.race([
+          warm(),
+          new Promise((resolve) => setTimeout(() => resolve(false), 9000)),
+        ])
+        if (id !== generation) return
+        if (ready) {
+          const match = await semantic.ask({ q })
+          hint = match.hint
+          via = 'MiniLM'
+        }
+      } catch {
+        via = 'local fallback'
+        loading = null
+        mode.textContent = 'Fictional data · Local fallback'
+      }
+    }
     if (api && hint === 'unknown' && !/@|\d{6,}|https?:/.test(q)) {
       try {
         const res = await fetch('./api/route', {
@@ -173,11 +281,11 @@ async function ask(q) {
   busy = false
   memory = result.source
   const event = { via, role, tool: result.tool, ms: performance.now() - start, tokens, cost }
-  data.events.push(event)
-  data.events = data.events.slice(-100)
-  save()
+  record(event)
   turn.replaceChildren(el('div', result.text, 'bubble'))
   if (result.source) addSource(turn, result.source)
+  if (via === 'MiniLM')
+    turn.append(el('small', 'MiniLM · on device · ' + Math.round(event.ms) + ' ms'))
   if (result.tool === 'ask_minutes') {
     const times = el('div', undefined, 'actions')
     for (const m of [5, 10, 20]) times.append(button(m + ' min', () => ask(m + ' minutes')))
@@ -310,13 +418,40 @@ function renderOps() {
             e.via,
             e.tool,
             e.ms.toFixed(2) + ' ms',
-            e.tokens + ' tokens',
+            e.tokens === null ? 'local inference' : e.tokens + ' API tokens',
             e.vote === false ? 'Needs review' : e.vote ? 'Helpful' : 'Unrated',
           ].join(' · '),
           'entry',
         ),
       ),
   )
+}
+async function loadReplay() {
+  const panel = $('#model-table')
+  if (panel.dataset.loaded) return
+  panel.dataset.loaded = 'yes'
+  try {
+    const [small, large] = await Promise.all(
+      ['small-router.json', 'routing-replay.json'].map(async (url) => (await fetch(url)).json()),
+    )
+    panel.replaceChildren()
+    for (const [i, r] of large.rows.entries()) {
+      const row = el('div', undefined, 'entry')
+      row.append(
+        el(
+          'b',
+          r.expected === r.model ? 'MATCH' : 'MISS',
+          r.expected === r.model ? 'success' : 'fail',
+        ),
+        el('span', r.question),
+        el('small', [r.expected, small.rows[i].model, r.model].join(' / ')),
+      )
+      panel.append(row)
+    }
+  } catch {
+    panel.textContent = 'Open the raw replay in the repository.'
+    delete panel.dataset.loaded
+  }
 }
 $('#run').onclick = () => {
   const rows = checks()

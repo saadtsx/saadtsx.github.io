@@ -1,0 +1,9 @@
+{
+  "name": "nextstep-mentor-demo",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {"node": ">=22.13"},
+  "scripts": {"start": "node server.mjs","api":"node api.mjs","test":"node --test test.mjs api.test.mjs","replay":"node replay.mjs"},
+  "dependencies": {"express":"5.3.0"},
+  "optionalDependencies":{"node-llama-cpp":"3.22.4"}
+}

@@ -1,4 +1,4 @@
-﻿import { createServer } from 'node:http'
+import { createServer } from 'node:http'
 import { readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { resolve } from 'node:path'
@@ -61,6 +61,11 @@ const assets = [
   'agent.mjs',
   'retrieval.mjs',
   'checks.mjs',
+  'inference.mjs',
+  'semantic.worker.mjs',
+  'writer.worker.mjs',
+  'routing-replay.json',
+  'small-router.json',
 ]
 const fonts = ['newsreader-latin-wght-normal.woff2', 'public-sans-latin-wght-normal.woff2']
 const types = {
@@ -122,7 +127,8 @@ export function server(env = process.env, send = fetch) {
       res.writeHead(200, {
         'Content-Type': types[file.split('.').pop()],
         'X-Content-Type-Options': 'nosniff',
-        'Content-Security-Policy': "default-src 'self'; frame-ancestors 'none'",
+        'Content-Security-Policy':
+          "default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self' https://cdn.jsdelivr.net https://huggingface.co https://*.hf.co; frame-ancestors 'none'",
       })
       res.end(bytes)
     } catch {

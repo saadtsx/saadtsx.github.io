@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
@@ -33,7 +33,7 @@
     <main class="wrap">
       <div class="intro">
         <span>ALCOVIA &nbsp; / &nbsp; STUDENT WORKSPACE</span
-        ><span id="mode">Independent demo · Fictional data</span>
+        ><span id="mode" role="status">Fictional data · Local answers</span>
       </div>
       <section id="ask">
         <div class="spread">
@@ -75,6 +75,27 @@
                 ><button data-role="parent" aria-pressed="false">Parent</button>
               </div>
             </div>
+            <details class="ai-box" id="studio">
+              <summary>
+                Interview writer <small id="writer-state">Optional · on device</small>
+              </summary>
+              <p>
+                Generate a practice question with SmolLM2. First download is about 365 MB plus the
+                runtime. Use Wi-Fi and a laptop if possible.
+              </p>
+              <div class="actions">
+                <select id="topic" aria-label="Interview topic">
+                  <option value="how long someone waited for lunch">Waiting time</option>
+                  <option value="what made someone leave the line without buying lunch">
+                    Leaving the line
+                  </option>
+                  <option value="the busiest time at the canteen">Busy times</option>
+                </select>
+                <button id="write" class="primary">Load &amp; generate</button>
+                <button id="unload" hidden>Stop</button>
+              </div>
+              <output id="generated" aria-live="polite"></output>
+            </details>
             <div id="messages" role="log" aria-label="Conversation" aria-live="polite"></div>
             <div class="compose">
               <div id="suggest"></div>
@@ -88,7 +109,9 @@
                   aria-label="Your question"
                 /><button aria-label="Send question">Send</button>
               </form>
-              <div class="hint">Use made-up details. Nothing gets sent outside this demo.</div>
+              <div class="hint">
+                Fictional data only. MiniLM runs here after a 23 MB model download plus runtime.
+              </div>
             </div>
           </div>
         </div>
@@ -129,6 +152,24 @@
             <button class="primary" id="run">Run checks</button>
           </div>
           <div id="checks"></div>
+        </div>
+        <div class="card board">
+          <div class="eyebrow">Separate CPU experiment · saved run</div>
+          <h3>Which source would a small model pick?</h3>
+          <p>
+            On 18 synthetic questions, Qwen2.5 0.5B chose the expected document or declined
+            correctly 4 times. The 1.5B version got 13 right. One miss: it picked the calendar when
+            asked to switch slots. Neither model could change a booking.
+          </p>
+          <details>
+            <summary>Inspect 18 predictions</summary>
+            <p>
+              Expected / 0.5B / 1.5B. Match labels refer to 1.5B. These results are separate from
+              the in-browser checks.
+            </p>
+            <div id="model-table"></div>
+          </details>
+          <a href="routing-replay.json">Raw model results</a>
         </div>
       </section>
       <footer class="between">

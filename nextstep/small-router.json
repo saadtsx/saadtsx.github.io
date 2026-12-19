@@ -1,0 +1,172 @@
+{
+  "version": "shared-lookup-v1",
+  "model": "Qwen2.5-0.5B-Instruct Q4_K_M",
+  "total": 18,
+  "baseline": 4,
+  "router": 4,
+  "combined": 5,
+  "rows": [
+    {
+      "question": "What is left on my to-do list?",
+      "expected": "plan",
+      "model": "unknown",
+      "baseline": "plan",
+      "final": "plan",
+      "ms": 1087,
+      "tokens": 166
+    },
+    {
+      "question": "What comes after the survey?",
+      "expected": "plan",
+      "model": "support",
+      "baseline": "unknown",
+      "final": "support",
+      "ms": 1034,
+      "tokens": 164
+    },
+    {
+      "question": "What should I tackle first?",
+      "expected": "plan",
+      "model": "unknown",
+      "baseline": "unknown",
+      "final": "unknown",
+      "ms": 1008,
+      "tokens": 163
+    },
+    {
+      "question": "Has she made any headway?",
+      "expected": "progress",
+      "model": "progress",
+      "baseline": "unknown",
+      "final": "progress",
+      "ms": 951,
+      "tokens": 165
+    },
+    {
+      "question": "What have I accomplished so far?",
+      "expected": "progress",
+      "model": "progress",
+      "baseline": "unknown",
+      "final": "progress",
+      "ms": 992,
+      "tokens": 164
+    },
+    {
+      "question": "Which steps are behind me?",
+      "expected": "progress",
+      "model": "unknown",
+      "baseline": "unknown",
+      "final": "unknown",
+      "ms": 1005,
+      "tokens": 164
+    },
+    {
+      "question": "Who am I talking to on Saturday?",
+      "expected": "session",
+      "model": "unknown",
+      "baseline": "unknown",
+      "final": "unknown",
+      "ms": 1013,
+      "tokens": 166
+    },
+    {
+      "question": "At what hour does the call begin?",
+      "expected": "session",
+      "model": "unknown",
+      "baseline": "unknown",
+      "final": "unknown",
+      "ms": 920,
+      "tokens": 165
+    },
+    {
+      "question": "What materials should I pack for the call?",
+      "expected": "session",
+      "model": "policy",
+      "baseline": "unknown",
+      "final": "policy",
+      "ms": 1100,
+      "tokens": 168
+    },
+    {
+      "question": "What can a dad do to encourage his daughter?",
+      "expected": "support",
+      "model": "support",
+      "baseline": "unknown",
+      "final": "support",
+      "ms": 924,
+      "tokens": 167
+    },
+    {
+      "question": "Any advice for a mum who wants to be involved?",
+      "expected": "support",
+      "model": "unknown",
+      "baseline": "unknown",
+      "final": "unknown",
+      "ms": 1005,
+      "tokens": 169
+    },
+    {
+      "question": "How do I cheer her on without doing it for her?",
+      "expected": "support",
+      "model": "unknown",
+      "baseline": "unknown",
+      "final": "unknown",
+      "ms": 917,
+      "tokens": 169
+    },
+    {
+      "question": "Is a different date possible?",
+      "expected": "policy",
+      "model": "unknown",
+      "baseline": "unknown",
+      "final": "unknown",
+      "ms": 936,
+      "tokens": 164
+    },
+    {
+      "question": "Could we switch to a later slot?",
+      "expected": "policy",
+      "model": "session",
+      "baseline": "unknown",
+      "final": "session",
+      "ms": 928,
+      "tokens": 166
+    },
+    {
+      "question": "I cannot make Saturday. Can I pick a new day?",
+      "expected": "policy",
+      "model": "unknown",
+      "baseline": "unknown",
+      "final": "unknown",
+      "ms": 925,
+      "tokens": 169
+    },
+    {
+      "question": "How can I order a pizza?",
+      "expected": "unknown",
+      "model": "policy",
+      "baseline": "unknown",
+      "final": "policy",
+      "ms": 1041,
+      "tokens": 166
+    },
+    {
+      "question": "What is the capital of France?",
+      "expected": "unknown",
+      "model": "unknown",
+      "baseline": "unknown",
+      "final": "unknown",
+      "ms": 889,
+      "tokens": 164
+    },
+    {
+      "question": "What bus goes to school?",
+      "expected": "unknown",
+      "model": "session",
+      "baseline": "unknown",
+      "final": "session",
+      "ms": 1116,
+      "tokens": 167
+    }
+  ]
+}

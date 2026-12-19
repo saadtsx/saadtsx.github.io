@@ -13,12 +13,34 @@ An independent prototype by Abusaad Khan for Alcovia’s SDE internship. A ficti
 
 ## Run locally
 
-Use Node.js 22+ from this folder. No dependencies are required for the app or unit suite.
+Use Node.js 22+ from this folder. The base app and its original unit suite use built-in Node modules. The additional Express API needs npm ci as shown below.
 
     node server.mjs
     node --test test.mjs
 
 Open http://127.0.0.1:4176/ . The static version also works on GitHub Pages. The ZIP includes the sibling fonts directory and licenses. For a browser smoke test install Playwright in your own checkout and run **node browser.cjs** with Google Chrome installed and the server running. A deployed URL may be passed as the first argument.
+
+## Live, free inference
+
+Try **When can I speak with Meera?**. After rules and lexical matching abstain, the browser uses [MiniLM](https://huggingface.co/Xenova/all-MiniLM-L6-v2) to match the question to a shared source. The answer comes from that source. MiniLM never selects a write. Ambiguous scores abstain. The worker starts on input focus or a novel question. Data-saver mode, a slow connection or blocked downloads can leave only the rules and lexical fallback.
+
+Open **Interview writer** to generate a new question with [SmolLM2](https://huggingface.co/HuggingFaceTB/SmolLM2-360M-Instruct). The download is opt-in, about 365 MB plus runtime, and may exceed mobile memory. A worker receives only the selected topic. Suggested questions are checked for format and contact requests. They cannot enqueue messages. Model files come from Hugging Face and the Transformers.js runtime from jsDelivr. The public version does not send questions to a model API and contains no access token. CPU time, network use and caching depend on the device.
+
+## Express integration sandbox
+
+Use Node 22.13+ and run these commands from nextstep. The API is separate from the public Pages demo.
+
+    npm ci --ignore-scripts --omit=optional
+    npm test
+    npm run api
+
+The loopback API on port 4177 prints temporary role tokens for a single fictional household. Use Authorization: Bearer TOKEN. Never expose this development process as a public service. It creates demo.sqlite in the current directory. POST JSON to these endpoints.
+
+- **/v1/messages** with {"question":"Remind me about Saturday"}. Student or parent token. Supply a previous turn ID as "previous" for same-role context. No client-supplied roles.
+- **/v1/messages/:id/approve** with {"confirm":true}. Proposals expire after ten minutes. The job primary key deduplicates approvals. **/v1/messages/:id/feedback** takes {"helpful":false}.
+- **GET /v1/jobs** and **GET /v1/metrics** require ops. POST **/v1/jobs/:id/run** with {"simulateFailure":true,"expectedAttempts":0} then retry with {"simulateFailure":false,"expectedAttempts":1}. Task and draft receipts are still simulated. Each update is a SQLite transaction. Raw prompts are not persisted.
+- For optional local CPU inference, install dependencies including optional binaries with **npm ci --ignore-scripts**. Download one pinned GGUF from [Qwen 0.5B](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/blob/9217f5db79a29953eb74d5343926648285ec7e67/qwen2.5-0.5b-instruct-q4_k_m.gguf) or [Qwen 1.5B](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/blob/91cad51170dc346986eccefdc2dd33a9da36ead9/qwen2.5-1.5b-instruct-q4_k_m.gguf) **outside the repository**. Set NEXTSTEP_GGUF to the absolute file path. The loader checks SHA-256 before inference. **npm run replay** regenerates the corresponding saved synthetic comparison, and **npm run api** enables the read-only fallback. Alternatively USE_OPENAI=yes and OPENAI_API_KEY enable the optional remote route in the Express sandbox. No keys are needed for the public app.
+- The two Qwen models got 4 and 13 of 18 intent labels correct respectively. This small development comparison motivated keeping model access read-only. It says nothing about real users or generative answer quality.
 
 ## Where decisions happen
 
@@ -32,7 +54,7 @@ Open http://127.0.0.1:4176/ . The static version also works on GitHub Pages. The
 
 The browser checks 30 routed prompts, 10 retrieval examples and 8 workflow/permission cases. These are small synthetic regression cases used during development. No accuracy claim for real students or live language models. The Node suite adds policy, retry, mocked provider, local HTTP and transformation checks. The Playwright test covers role switching, planning, repeated approval, refresh, retry and phone layouts.
 
-The public site is a sandbox. Roles are selectable and every fixture is visible in the bundle. Never put real records here. IDs are local simulations; no background messages are scheduled. The optional provider is a router, not an autonomous sender. This work was built with AI assistance.
+The public site is a sandbox. Roles are selectable and every fixture is visible in the bundle. Never put real records here. IDs are local simulations; no background messages are scheduled. The optional remote provider only selects shared read tools. This work was built with AI assistance.
 
 ## Before a real pilot
 
